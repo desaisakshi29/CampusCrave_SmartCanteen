@@ -1,0 +1,112 @@
+﻿@{
+    var studentName = Context.Session.GetString("StudentName");
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>CampusCrave - Student Panel</title>
+
+    <link rel="stylesheet" href="~/css/student.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+</head>
+
+<body>
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div style="display:flex; align-items:center; gap:15px;">
+
+            <div class="menu-toggle" onclick="toggleSidebar()">☰</div>
+
+            <div class="logo">
+
+                <img src="~/images/logo.png" class="site-logo" />
+
+                <div>
+
+                    <div class="logo-title">CampusCrave</div>
+                    <div class="logo-sub">Smart Canteen System</div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="admin-area">
+
+            <span>Student Panel</span>
+
+            @if (!string.IsNullOrEmpty(studentName))
+            {
+                <span style="margin:0 12px;font-weight:600;">@studentName</span>
+            }
+
+            <a href="@Url.Action("Logout","Account")">
+                <button class="logout-btn">Logout</button>
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN LAYOUT -->
+
+    <div class="layout">
+
+        <!-- SIDEBAR -->
+
+        <div class="sidebar" id="sidebar">
+
+            <a href="/Student/Dashboard">🏠 Dashboard</a>
+
+            <a href="/Student/Stalls">🍔 View Stalls</a>
+
+            <a href="/Student/Menu">📋 Browse Menu</a>
+
+            <a href="/Student/MyOrders">📦 My Orders</a>
+
+            <a href="/Student/Profile">👤 Profile</a>
+
+        </div>
+
+        <!-- PAGE CONTENT -->
+
+        <div class="content">
+
+            @RenderBody()
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function toggleSidebar(){
+
+        var sidebar = document.getElementById("sidebar");
+
+        if(sidebar.style.display === "none"){
+        sidebar.style.display = "block";
+        }else{
+        sidebar.style.display = "none";
+        }
+
+        }
+
+    </script>
+
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

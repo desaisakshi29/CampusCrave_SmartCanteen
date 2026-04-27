@@ -1,0 +1,150 @@
+﻿@model IEnumerable<CampusCrave_SmartCanteen.Models.MenuItem>
+
+@{
+    Layout = "~/Views/Shared/_StudentLayout.cshtml";
+}
+
+<div class="page-header">
+    <a href="/Student/Dashboard" class="back-link">← Back to Dashboard</a>
+    <h2>Browse Menu</h2>
+    <p>Order your favorite food from campus stalls</p>
+</div>
+
+
+<!-- SEARCH -->
+
+<div class="menu-search">
+
+    <input type="text" id="menuSearch" placeholder="Search for food items..." />
+
+    <button>Search</button>
+
+</div>
+
+
+<!-- CATEGORY FILTER -->
+
+<div class="category-filter">
+
+    <button onclick="filterCategory('all', this)">All Items</button>
+    <button onclick="filterCategory('South Indian', this)">South Indian</button>
+    <button onclick="filterCategory('North Indian', this)">North Indian</button>
+    <button onclick="filterCategory('Beverages', this)">Beverages</button>
+    <button onclick="filterCategory('Snacks', this)">Snacks</button>
+    <button onclick="filterCategory('Desserts', this)">Desserts</button>
+
+</div>
+
+
+<!-- MENU GRID -->
+
+<div class="menu-grid">
+
+    @foreach (var item in Model)
+    {
+
+        <div class="menu-card" data-category="@item.Category">
+
+            <div class="menu-image">
+                <img src="@Url.Content(item.Image)" />
+            </div>
+
+            <div class="menu-content">
+
+                <div class="menu-title">
+                    <h3>@item.ItemName</h3>
+                    <span class="price">₹@item.Price</span>
+                </div>
+
+                <p class="stall-name">@item.Stall.StallName</p>
+
+                <div class="menu-tags">
+
+                    <span class="tag">@item.Category</span>
+
+                    @if (item.IsAvailable)
+                    {
+                        <span class="available">Available</span>
+                    }
+                    else
+                    {
+                        <span class="notavailable">Not Available</span>
+                    }
+
+                </div>
+
+                <div class="menu-actions">
+
+                    <select>
+                        <option>Qty: 1</option>
+                        <option>Qty: 2</option>
+                        <option>Qty: 3</option>
+                        <option>Qty: 4</option>
+                    </select>
+
+                    <button onclick="addToCart(@item.ItemId,'@item.ItemName',@item.Price,'@item.Stall.StallName','@item.Image')">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    }
+
+</div>
+
+<script>
+
+        function filterCategory(category, btn){
+
+    let items = document.querySelectorAll(".menu-card");
+    let buttons = document.querySelectorAll(".category-filter button");
+
+    /* remove green from all buttons */
+    buttons.forEach(b => b.classList.remove("active"));
+
+    /* add green to clicked button */
+    btn.classList.add("active");
+
+    /* filter items */
+    items.forEach(card => {
+
+    if(category == "all")
+    card.style.display = "block";
+
+    else if(card.dataset.category == category)
+    card.style.display = "block";
+
+    else
+    card.style.display = "none";
+
+    });
+
+    }
+
+        function addToCart(id,name,price,stall,image){
+
+    fetch('/Student/AddToCart',{
+    method:'POST',
+    headers:{
+    'Content-Type':'application/json'
+    },
+    body:JSON.stringify({
+    itemId:id,
+    itemName:name,
+    price:price,
+    stallName:stall,
+    image:image,
+    quantity:1
+    })
+    })
+    .then(res=>res.json())
+    .then(data=>{
+    alert("Item added to cart");
+    })
+
+    }
+</script>

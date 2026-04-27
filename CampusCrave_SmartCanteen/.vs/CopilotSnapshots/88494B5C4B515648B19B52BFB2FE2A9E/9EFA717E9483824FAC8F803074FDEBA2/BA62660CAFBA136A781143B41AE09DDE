@@ -1,0 +1,609 @@
+﻿@model List<CampusCrave_SmartCanteen.Models.CartItem>
+
+@{
+    Layout = "~/Views/Shared/_StudentLayout.cshtml";
+
+    var subtotal = Model.Sum(i => i.Price * i.Quantity);
+    var tax = subtotal * 0.05M;
+    var total = subtotal + tax;
+}
+
+<div class="page-header">
+    <a href="/Student/Menu" class="back-link">← Back to Menu</a>
+    <h2>Place Order</h2></br>
+    <p>Review your cart and complete your order</p>
+</div>
+
+<div class="order-container">
+
+    <!-- CART ITEMS -->
+
+    <div class="cart-section">
+
+        <h3>Cart Items (@Model.Count)</h3>
+
+        @if (Model.Count == 0)
+        {
+            <div class="empty-cart">
+                <img src="/images/empty-cart.png" width="120" />
+                <p>Your cart is empty</p>
+
+                <a href="/Student/Menu" class="browse-btn">
+                    Browse Menu
+                </a>
+            </div>
+        }
+        else
+        {
+            @foreach (var item in Model)
+            {
+                <div class="cart-item" data-price="@item.Price">
+
+                    <img src="@item.Image" class="cart-img" />
+
+                    <div class="cart-info">
+                        <h4>@item.ItemName</h4>
+                        <p>@item.StallName</p>
+                        <span class="price">₹@item.Price</span>
+                    </div>
+
+                    <div class="qty-box">
+
+                        <button class="qty-minus">-</button>
+
+                        <span class="qty">@item.Quantity</span>
+
+                        <button class="qty-plus">+</button>
+
+                    </div>
+
+                    <button class="delete-btn">🗑</button>
+
+                </div>
+            }
+        }
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+
+    <div class="order-right">
+
+        <div class="pickup-card">
+
+            <h3>Pickup Details</h3>
+
+            <div class="pickup-row">
+                <label for="pickupTime">Preferred Pickup Time</label>
+                <select id="pickupTime">
+                    <option>11:00 AM - 11:30 AM</option>
+                    <option>11:30 AM - 12:00 PM</option>
+                    <option>12:00 PM - 12:30 PM</option>
+                </select>
+            </div>
+
+            <div class="pickup-row">
+                <label for="instructions">Special Instructions (Optional)</label>
+                <textarea id="instructions" placeholder="E.g., Extra spicy, No onions..."></textarea>
+            </div>
+
+            <div class="pickup-extra">
+                <label>Contact Number (optional)</label>
+                <input type="text" id="contactNumber" placeholder="Enter phone for pickup alerts" />
+            </div>
+
+        </div>
+
+        <div class="summary-card">
+
+            <h3>Order Summary</h3>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="subtotal">₹@subtotal</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Tax (5%)</span>
+                <span id="tax">₹@tax</span>
+            </div>
+
+            <div class="summary-row total">
+                <span>Total</span>
+                <span id="total">₹@total</span>
+            </div>
+
+            <h4>Payment Method</h4>
+
+            <form method="post" action="/Student/PlaceOrder" id="placeOrderForm">
+
+                <div class="payment-option">
+                    <input type="radio" name="paymentMethod" value="UPI" checked />
+                    UPI / Online Payment
+                </div>
+
+                <div class="payment-option">
+                    <input type="radio" name="paymentMethod" value="Cash" />
+                    Cash on Pickup
+                </div>
+
+                <button type="submit" class="place-order-btn">
+                    Place Order
+                </button>
+
+                <button type="button" class="download-btn" onclick="printBill()">
+                    <i class="fa-solid fa-file-pdf"></i> Download Bill
+                </button>
+
+                <button type="button" class="whatsapp-btn" onclick="sendWhatsApp()">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp Bill
+                </button>
+
+            </form>
+
+            <p class="terms">
+                By placing order, you agree to our terms & conditions
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- PRINTABLE PROVISIONAL BILL -->
+<div id="printBillArea" class="print-bill">
+    <div class="pb-header">
+        <div class="pb-logo-container">
+            <img src="/images/logo.png" style="height: 50px; margin-right: 10px; vertical-align: middle; filter: drop-shadow(0px 2px 2px rgba(0,0,0,0.1));" />
+            <div style="display: inline-block, vertical-align:middle;">
+                <h1 style="color:#d35400; margin:0; font-size:28px;">CampusCrave</h1>
+                <small style="color:#888; font-size:12px; letter-spacing:3px;">GOOD FOOD. GOOD MOOD.</small>
+            </div>
+        </div>
+        <div class="pb-title">
+            <h1 style="color:#5c4332; margin:0; font-size: 38px; letter-spacing:2px; text-transform:uppercase;">Food Bill</h1>
+        </div>
+    </div>
+
+    <div class="pb-info">
+        <div class="pb-bill-to">
+            <h4 style="color:#d35400; margin:0 0 5px 0; font-size:14px; text-transform:uppercase;">Bill To:</h4>
+            <strong style="font-size:18px; color:#333;">@(Context.Session.GetString("StudentName") ?? "Student")</strong><br/>
+            <span style="color:#666;">Campus University</span>
+        </div>
+        <div class="pb-meta">
+            <p><strong><i class="fa-regular fa-file-lines"></i> Bill No.:</strong> @($"CC{new Random().Next(10000, 99999)}")</p>
+            <p><strong><i class="fa-regular fa-calendar"></i> Date:</strong> @DateTime.Now.ToString("MMMM dd, yyyy")</p>
+            <p><strong><i class="fa-regular fa-clock"></i> Time:</strong> @DateTime.Now.ToString("hh:mm tt")</p>
+        </div>
+    </div>
+
+    <table class="pb-table">
+        <thead>
+            <tr>
+                <th style="width: 50px;">NO.</th>
+                <th>ITEM</th>
+                <th style="text-align:center;">QTY</th>
+                <th style="text-align:right;">PRICE</th>
+                <th style="text-align:right;">TOTAL</th>
+            </tr>
+        </thead>
+        <tbody id="printTableBody">
+            <!-- Populated by JS right before printing -->
+        </tbody>
+    </table>
+
+    <div class="pb-bottom">
+        <div class="pb-details">
+            <div class="pb-order-card">
+                <span class="pb-badge">ORDER DETAILS</span>
+                <p><strong><i class="fa-solid fa-bag-shopping" style="color:#888; width:20px;"></i> Order Type:</strong> Pickup</p>
+                <p><strong><i class="fa-solid fa-clock" style="color:#888; width:20px;"></i> Ready By:</strong> <span id="printPickup"></span></p>
+                <p><strong><i class="fa-solid fa-location-dot" style="color:#888; width:20px;"></i> Pickup From:</strong> Campus Crave Canteens</p>
+            </div>
+            
+            <div class="pb-payment">
+                <h4 style="color:#d35400; margin:0 0 10px 0; font-size:13px; text-transform:uppercase;">Payment Information</h4>
+                <p><strong><i class="fa-regular fa-credit-card" style="color:#888; width:20px;"></i> Method:</strong> <span id="printPayment"></span></p>
+                <p><strong><i class="fa-solid fa-money-check-dollar" style="color:#888; width:20px;"></i> Status:</strong> Pending <i class="fa-solid fa-hourglass-half" style="color:#f39c12; margin-left:5px;"></i></p>
+            </div>
+        </div>
+
+        <div class="pb-summary">
+            <div class="pb-row">
+                <span>Subtotal</span>
+                <span id="printSubtotal"></span>
+            </div>
+            <div class="pb-row" style="border-bottom: 1px solid #e0d0b8; padding-bottom:12px; margin-bottom:12px;">
+                <span>Tax (5%)</span>
+                <span id="printTax"></span>
+            </div>
+            <div class="pb-row pb-grand">
+                <strong style="color:#d35400; font-size:18px;">GRAND TOTAL</strong>
+                <span class="pb-total-box" id="printTotal"></span>
+            </div>
+            <div style="margin-top: 50px; text-align:center;">
+                <h2 style="color:#d35400; margin:0; font-size:36px; font-weight:400; font-family:'Brush Script MT', 'Segoe Script', cursive;">Thank You! &hearts;</h2>
+                <p style="color:#555; margin:5px 0 0 0; font-weight:bold;">We hope to serve you again!</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="pb-footer">
+        <span><i class="fa-solid fa-phone"></i> +91-9876543210</span>
+        <span><i class="fa-solid fa-envelope"></i> hello@campuscrave.com</span>
+        <span><i class="fa-solid fa-globe"></i> www.campuscrave.com</span>
+    </div>
+</div>
+
+<style>
+    .download-btn {
+        width: 100%;
+        padding: 12px;
+        background: #3b82f6;
+        color: #ffffff;
+        border: none;
+        border-radius: 10px;
+        font-weight: 700;
+        margin-top: 10px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+    .download-btn:hover {
+        background: #2563eb;
+    }
+    
+    #whatsappBtn {
+        width: 100%;
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .print-bill {
+        display: none;
+    }
+
+    /* Print specific CSS for Beautiful POS Style */
+    @@media print {
+        @@page {
+            margin: 0;
+            size: auto;
+        }
+        body * {
+            visibility: hidden;
+        }
+        body {
+            background: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        .print-bill, .print-bill * {
+            visibility: visible;
+        }
+        .print-bill {
+            display: block;
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: auto;
+            min-height: 100%;
+            max-width: 800px; /* limits width for standard A4 */
+            margin: 0 auto;
+            padding: 50px 60px;
+            background-color: #fdfcf4 !important; /* light cream bg */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        .pb-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #e8dbcc;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .pb-title h1 {
+            color: #5c4332 !important;
+        }
+        .pb-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        .pb-meta p {
+            margin: 6px 0;
+            color: #444;
+        }
+        .pb-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 40px;
+        }
+        .pb-table th {
+            background-color: #c05615 !important;
+            color: #fff !important;
+            padding: 12px 10px;
+            text-align: left;
+            font-weight: bold;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .pb-table td {
+            padding: 15px 10px;
+            border-bottom: 1px dashed #ccc;
+            vertical-align: middle;
+        }
+        .pb-bottom {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        .pb-details {
+            flex: 1.1;
+        }
+        .pb-order-card {
+            border: 1px solid #e0d0b8;
+            border-radius: 8px;
+            padding: 25px 20px 20px 20px;
+            position: relative;
+            background: #fff;
+            margin-bottom: 30px;
+        }
+        .pb-badge {
+            background: #d35400 !important;
+            color: #fff !important;
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            position: absolute;
+            top: -14px;
+            left: 20px;
+        }
+        .pb-order-card p {
+            margin: 10px 0;
+            font-size: 14px;
+            color: #555;
+        }
+        .pb-payment p {
+            margin: 8px 0;
+            font-size: 14px;
+            color: #555;
+        }
+        .pb-summary {
+            flex: 0.9;
+        }
+        .pb-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 16px;
+            color: #555;
+        }
+        .pb-row.pb-grand {
+            font-size: 18px;
+            font-weight: bold;
+            align-items: center;
+            margin-top: 5px;
+        }
+        .pb-total-box {
+            background-color: #513e31 !important;
+            color: #fff !important;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-size: 24px;
+            letter-spacing: 1px;
+        }
+        .pb-footer {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid #e8dbcc;
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 12px;
+        }
+    }
+</style>
+
+<script>
+    function updateSummary(){
+
+    let subtotal = 0;
+
+    document.querySelectorAll(".cart-item").forEach(item=>{
+
+    let price = parseFloat(item.dataset.price);
+    let qty = parseInt(item.querySelector(".qty").innerText);
+
+    subtotal += price * qty;
+
+    });
+
+    let tax = subtotal * 0.05;
+    let total = subtotal + tax;
+
+    document.getElementById("subtotal").innerText = "₹" + subtotal.toFixed(2);
+    document.getElementById("tax").innerText = "₹" + tax.toFixed(2);
+    document.getElementById("total").innerText = "₹" + total.toFixed(2);
+
+    }
+
+
+    // PLUS BUTTON
+    document.querySelectorAll(".qty-plus").forEach(btn=>{
+
+    btn.addEventListener("click", function(){
+
+    let qtyElement = this.parentElement.querySelector(".qty");
+
+    let qty = parseInt(qtyElement.innerText);
+
+    qty++;
+
+    qtyElement.innerText = qty;
+
+    updateSummary();
+
+    });
+
+    });
+
+
+    // MINUS BUTTON
+    document.querySelectorAll(".qty-minus").forEach(btn=>{
+
+    btn.addEventListener("click", function(){
+
+    let qtyElement = this.parentElement.querySelector(".qty");
+
+    let qty = parseInt(qtyElement.innerText);
+
+    if(qty > 1){
+
+    qty--;
+
+    qtyElement.innerText = qty;
+
+    updateSummary();
+
+    }
+
+    });
+
+    });
+
+    // DELETE BUTTON
+    document.querySelectorAll('.delete-btn').forEach(btn=>{
+        btn.addEventListener('click', function(){
+            // remove the cart-item from DOM and update summary
+            const row = this.closest('.cart-item');
+            row.remove();
+            updateSummary();
+        });
+    });
+
+    // Download Bill (Print) Logic
+    function printBill() {
+        const pickupTime = document.getElementById('pickupTime').value;
+        
+        let paymentMethodInput = document.querySelector('input[name="paymentMethod"]:checked');
+        const paymentMethod = paymentMethodInput ? paymentMethodInput.value : 'N/A';
+        
+        let printRows = '';
+        let index = 1;
+        document.querySelectorAll(".cart-item").forEach(item => {
+            let name = item.querySelector("h4").innerText;
+            let stall = item.querySelector("p").innerText;
+            let price = parseFloat(item.dataset.price);
+            let qty = parseInt(item.querySelector(".qty").innerText);
+            let total = (price * qty).toFixed(2);
+            let imgSrc = item.querySelector(".cart-img").src;
+            
+            printRows += `
+                <tr>
+                    <td style="font-weight:bold; color:#777;">${index}</td>
+                    <td>
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <img src="${imgSrc}" style="width:44px; height:44px; border-radius:6px; object-fit:cover; border:1px solid #eee;" />
+                            <div>
+                                <strong style="color:#222; font-size:15px; display:block; line-height:1.2;">${name}</strong>
+                                <small style="color:#888; font-style:italic;">${stall}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td style="text-align:center; font-weight:bold; color:#555;">${qty}</td>
+                    <td style="text-align:right; color:#555;">₹${price.toFixed(2)}</td>
+                    <td style="text-align:right; font-weight:bold; color:#222;">₹${total}</td>
+                </tr>
+            `;
+            index++;
+        });
+        
+        let subtotal = document.getElementById('subtotal').innerText;
+        let tax = document.getElementById('tax').innerText;
+        let total = document.getElementById('total').innerText;
+        
+        document.getElementById('printTableBody').innerHTML = printRows;
+        document.getElementById('printSubtotal').innerText = subtotal;
+        document.getElementById('printTax').innerText = tax;
+        document.getElementById('printTotal').innerText = total;
+        
+        document.getElementById('printPickup').innerText = pickupTime;
+        document.getElementById('printPayment').innerText = paymentMethod;
+
+        window.print();
+    }
+
+    // WhatsApp Bill Logic
+    function sendWhatsApp() {
+        const pickupTime = document.getElementById('pickupTime').value;
+        const subtotal = document.getElementById('subtotal').innerText;
+        const tax = document.getElementById('tax').innerText;
+        const total = document.getElementById('total').innerText;
+        
+        // Get and clean the contact number (remove spaces, dashes, etc.)
+        let rawNumber = document.getElementById('contactNumber').value;
+        let cleanNumber = rawNumber.replace(/\D/g, '');
+        
+        // Default to India country code (+91) if a 10-digit number is entered
+        if (cleanNumber.length === 10) {
+            cleanNumber = '91' + cleanNumber;
+        }
+
+        let printRows = '';
+        document.querySelectorAll(".cart-item").forEach(item => {
+            let name = item.querySelector("h4").innerText;
+            let stall = item.querySelector("p").innerText;
+            let qty = item.querySelector(".qty").innerText;
+            let price = item.dataset.price;
+            printRows += `${qty}x ${name} (${stall}) - ₹${price}\n`;
+        });
+
+        let message = `*CampusCrave Order Bill*\n\n*Items:*\n${printRows}\n*Subtotal:* ${subtotal}\n*Tax:* ${tax}\n*Total:* ${total}\n*Pickup:* ${pickupTime}\n\nThank you for choosing CampusCrave!`;
+
+        // If a number was entered, open chat directly with that number
+        let url = 'https://wa.me/';
+        if (cleanNumber) {
+            url += cleanNumber;
+        }
+        url += '?text=' + encodeURIComponent(message);
+        
+        window.open(url, '_blank');
+    }
+
+    // Intercept form submission to ask user to download or WhatsApp bill first
+    document.getElementById('placeOrderForm').addEventListener('submit', function(e) {
+        e.preventDefault(); // Pause the standard form submission
+
+        let confirmDownload = confirm("Your order is ready! Do you want to download/save your bill PDF before placing the order?");
+        if (confirmDownload) {
+            printBill();
+        }
+        
+        let confirmWA = confirm("Do you want to open and send this bill copy to your WhatsApp?");
+        if (confirmWA) {
+            sendWhatsApp();
+        }
+        
+        // Wait slightly so the print/url dialogs don't get instantly killed by the browser redirect
+        setTimeout(() => {
+            this.submit();
+        }, (confirmDownload || confirmWA) ? 1500 : 100); 
+    });
+
+</script>
+

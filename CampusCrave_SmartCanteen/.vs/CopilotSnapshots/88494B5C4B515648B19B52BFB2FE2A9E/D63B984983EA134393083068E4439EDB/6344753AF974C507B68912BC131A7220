@@ -1,0 +1,164 @@
+﻿@{
+    Layout = "~/Views/Shared/_StudentLayout.cshtml";
+}
+
+<div class="page-header">
+    <a href="/Student/Dashboard" class="back-link">← Back to Dashboard</a>
+    <h2>My Profile</h2>
+    <p>Manage your account settings and preferences</p>
+</div>
+
+
+<div class="profile-container">
+
+    <!-- LEFT PROFILE CARD -->
+
+    <div class="profile-card">
+
+        <div class="profile-avatar">
+            JD
+        </div>
+
+        <h3>John Doe</h3>
+        <p>STU2024001</p>
+        <p>Computer Science</p>
+
+        <hr />
+
+        <div class="profile-stats">
+            <div>
+                <span>Total Orders</span>
+                <b>24</b>
+            </div>
+
+            <div>
+                <span>Member Since</span>
+                <b>Jan 2024</b>
+            </div>
+
+            <div>
+                <span>Total Spent</span>
+                <b>₹3,450</b>
+            </div>
+        </div>
+
+        <button class="upload-photo">
+            Upload Photo
+        </button>
+
+    </div>
+
+
+
+    <!-- RIGHT SIDE -->
+
+    <div class="profile-right">
+
+
+        <!-- PERSONAL INFO -->
+
+        <div class="profile-box">
+
+            <h3>Personal Information</h3>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label>First Name</label>
+                    <input value="John">
+                </div>
+
+                <div class="form-group">
+                    <label>Last Name</label>
+                    <input value="Doe">
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+                <label>Student ID</label>
+                <input value="STU2024001" disabled>
+            </div>
+
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input value="john.doe@college.edu">
+            </div>
+
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input value="+91 98765 43210">
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label>Department</label>
+
+                    <select>
+                        <option>Computer Science</option>
+                        <option>IT</option>
+                        <option>Mechanical</option>
+                        <option>Civil</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Year</label>
+
+                    <select>
+                        <option>First Year</option>
+                        <option>Second Year</option>
+                        <option>Third Year</option>
+                        <option>Fourth Year</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <div class="profile-buttons">
+                <button class="save-btn">Save Changes</button>
+                <button class="cancel-btn">Cancel</button>
+            </div>
+
+        </div>
+
+
+
+        <!-- CHANGE PASSWORD -->
+
+        <div class="profile-box">
+
+            <h3>Change Password</h3>
+
+            <div class="form-group">
+                <label>Current Password</label>
+                <input type="password">
+            </div>
+
+            <div class="form-group">
+                <label>New Password</label>
+                <input type="password">
+            </div>
+
+            <div class="form-group">
+                <label>Confirm New Password</label>
+                <input type="password">
+            </div>
+
+            <button class="update-password">
+                Update Password
+            </button>
+
+        </div>
+
+
+    </div>
+
+</div>

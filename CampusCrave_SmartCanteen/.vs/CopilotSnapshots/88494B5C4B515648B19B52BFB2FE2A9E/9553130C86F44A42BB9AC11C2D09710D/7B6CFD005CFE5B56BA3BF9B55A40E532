@@ -1,0 +1,29 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Admin Dashboard</h2>
+
+<div class="cards">
+
+    <div class="card-box">
+        <div class="card-title">Total Students</div>
+        <div class="card-value">@ViewBag.TotalStudents</div>
+    </div>
+
+    <div class="card-box">
+        <div class="card-title">Total Stalls</div>
+        <div class="card-value">@ViewBag.TotalStalls</div>
+    </div>
+
+    <div class="card-box">
+        <div class="card-title">Total Orders</div>
+        <div class="card-value">@ViewBag.TotalOrders</div>
+    </div>
+
+    <div class="card-box">
+        <div class="card-title">Total Revenue</div>
+        <div class="card-value">₹@ViewBag.TotalRevenue</div>
+    </div>
+
+</div>

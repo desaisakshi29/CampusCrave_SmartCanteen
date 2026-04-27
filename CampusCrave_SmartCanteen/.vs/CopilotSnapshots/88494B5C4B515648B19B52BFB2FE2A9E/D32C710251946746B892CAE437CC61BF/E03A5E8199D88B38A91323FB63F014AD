@@ -1,0 +1,104 @@
+﻿@model List<CampusCrave_SmartCanteen.Models.Order>
+
+@{
+    Layout = "~/Views/Shared/_StallLayout.cshtml";
+}
+
+<div class="orders-page">
+
+    <h2 class="page-title">Incoming Orders</h2>
+
+    <div class="orders-card">
+
+        <table class="orders-table">
+
+            <thead>
+                <tr>
+                    <th>ORDER ID</th>
+                    <th>STUDENT</th>
+                    <th>ITEMS</th>
+                    <th>QTY</th>
+                    <th>REVENUE</th>
+                    <th>PICKUP TIME</th>
+                    <th>STATUS</th>
+                    <th>ACTIONS</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var order in Model)
+                {
+                    <tr>
+
+                        <td>@order.OrderNumber</td>
+
+                        <td>@order.Student?.FullName</td>
+
+                        <td>@order.Items</td>
+
+                        <!-- FIXED QTY -->
+                        <td>
+                            @(ViewBag.OrderQtys != null && ViewBag.OrderQtys.ContainsKey(order.OrderId) 
+                                ? ViewBag.OrderQtys[order.OrderId] 
+                                : 1)
+                        </td>
+                        
+                        <td style="font-weight: bold; color: #16a34a;">₹@order.TotalAmount</td>
+
+                        <td>@order.OrderDate.ToString("hh:mm tt")</td>
+
+                        <!-- STATUS -->
+                        <td>
+                            @if (order.Status == "New")
+                            {
+                                <span class="status new">New</span>
+                            }
+                            else if (order.Status == "Preparing")
+                            {
+                                <span class="status preparing">Preparing</span>
+                            }
+                            else if (order.Status == "Ready")
+                            {
+                                <span class="status ready">Ready</span>
+                            }
+                        </td>
+
+                        <!-- ACTIONS -->
+                        <td>
+
+                            @if (order.Status == "New")
+                            {
+                                <form asp-action="UpdateOrderStatus" method="post">
+                                    <input type="hidden" name="orderId" value="@order.OrderId" />
+                                    <button type="submit" class="btn-start">
+                                        Start Preparing
+                                    </button>
+                                </form>
+                            }
+                            else if (order.Status == "Preparing")
+                            {
+                                <form asp-action="UpdateOrderStatus" method="post">
+                                    <input type="hidden" name="orderId" value="@order.OrderId" />
+                                    <button type="submit" class="btn-ready">
+                                        Ready to Pickup
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="status ready">Completed</span>
+                            }
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

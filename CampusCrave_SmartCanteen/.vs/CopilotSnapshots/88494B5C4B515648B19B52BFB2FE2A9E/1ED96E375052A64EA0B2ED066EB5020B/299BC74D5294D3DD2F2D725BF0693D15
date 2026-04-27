@@ -1,0 +1,94 @@
+﻿@{
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CampusCrave - Stall Panel</title>
+    <link rel="stylesheet" href="~/css/stall.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-jQG6Yk6XgX5YqJ0Zk2VJ6fYlXQYqj3a1Y9q0m1jK0Qe3r1Gm4kV9p2Z1b9J1c1Y1Y3Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="header-left">
+            <div class="logo-circle">CC</div>
+
+            <div class="brand">
+                <h2>CampusCrave</h2>
+                <span>Stall Owner Portal</span>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="stall-info">
+                <strong>@ViewBag.StallName</strong>
+                <span>Owner: @ViewBag.OwnerName</span>
+            </div>
+
+            <a asp-controller="Account" asp-action="Logout" class="logout-btn">
+                Logout
+            </a>
+        </div>
+
+    </header>
+
+
+    <div class="main-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <a asp-controller="Stall" asp-action="Dashboard"
+               class="menu-item @(action == "Dashboard" ? "active" : "")">
+                📊 Dashboard
+            </a>
+
+            <a asp-controller="Stall" asp-action="ManageMenu"
+               class="menu-item @(action == "ManageMenu" ? "active" : "")">
+                🍔 Manage Menu Items
+            </a>
+
+            <a asp-controller="Stall" asp-action="ViewOrders"
+               class="menu-item @(action == "ViewOrder" ? "active" : "")">
+                📥 View Incoming Orders
+            </a>
+
+            <a asp-controller="Stall" asp-action="UpdateStatus"
+               class="menu-item @(action == "UpdateStatus" ? "active" : "")">
+                🔄 Update Order Status
+            </a>
+
+            <a asp-controller="Stall" asp-action="SalesSummary"
+               class="menu-item @(action == "SalesSummary" ? "active" : "")">
+                💰 Sales Summary
+            </a>
+
+            <a asp-controller="Stall" asp-action="Profile"
+               class="menu-item @(action == "Profile" ? "active" : "")">
+                👤 Profile
+            </a>
+
+        </aside>
+
+
+        <!-- PAGE CONTENT -->
+
+        <main class="content">
+
+            @RenderBody()
+
+        </main>
+
+    </div>
+
+    <!-- scripts: include jQuery for pages that use it -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

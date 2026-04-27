@@ -1,0 +1,287 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using CampusCrave_SmartCanteen.Data;
+using CampusCrave_SmartCanteen.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace CampusCrave_SmartCanteen.Controllers
+{
+    public class StallController : Controller
+    {
+        private readonly ApplicationDbContext _context;
+
+        public StallController(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
+        private int? GetStallId()
+        {
+            var id = HttpContext.Session.GetInt32("StallId");
+            if (id != null) return id;
+            var stall = _context.Stalls.FirstOrDefault();
+            return stall?.StallId;
+        }
+
+        // ==============================
+        // DASHBOARD
+        // ==============================
+
+        public IActionResult Dashboard()
+        {
+            var stallId = GetStallId();
+
+            var orders = _context.Orders
+                .Include(o => o.Student)
+                .Where(o => o.StallId == stallId)
+                .OrderByDescending(o => o.OrderDate)
+                .ToList();
+
+            // Dashboard Cards
+
+            ViewBag.TotalOrders = orders.Count;
+
+            ViewBag.PendingOrders = orders.Count(o => o.Status == "New");
+
+            ViewBag.PreparingOrders = orders.Count(o => o.Status == "Preparing");
+
+            ViewBag.TodayRevenue = orders
+                .Where(o => o.OrderDate.Date == DateTime.Today)
+                .Sum(o => (decimal?)o.TotalAmount) ?? 0;
+
+            return View(orders);
+        }
+
+
+        // ==============================
+        // UPDATE ORDER STATUS
+        // ==============================
+
+        public IActionResult UpdateOrderStatus()
+        {
+            var stallId = GetStallId();
+            
+            var orders = _context.Orders
+                .Include(o => o.Student) // include Student for the view
+                .Where(o => o.StallId == stallId && o.Status != "Completed") // only active orders
+                .OrderByDescending(o => o.OrderDate)
+                .ToList();
+
+            return View(orders);
+        }
+
+        [HttpPost]
+        public IActionResult UpdateOrderStatus(int orderId)
+        {
+            var order = _context.Orders.FirstOrDefault(o => o.OrderId == orderId);
+
+            if (order == null)
+                return RedirectToAction("UpdateOrderStatus");
+
+            // Stall panel terminology: "New" or "Pending" -> "Preparing" -> "Ready" -> "Completed"
+            if (order.Status == "New" || order.Status == "Pending")
+            {
+                order.Status = "Preparing";
+            }
+            else if (order.Status == "Preparing")
+            {
+                order.Status = "Ready";
+            }
+            else if (order.Status == "Ready")
+            {
+                order.Status = "Completed";
+            }
+
+            _context.SaveChanges();
+
+            return RedirectToAction("UpdateOrderStatus");
+        }
+
+
+        // ==============================
+        // PROFILE
+        // ==============================
+
+        public IActionResult Profile()
+        {
+            var ownerId = HttpContext.Session.GetInt32("OwnerId");
+            Stall stall = null;
+
+            if (ownerId != null)
+            {
+                stall = _context.Stalls
+                    .Include(s => s.StallOwner)
+                    .FirstOrDefault(s => s.OwnerId == ownerId.Value);
+            }
+            else
+            {
+                stall = _context.Stalls
+                    .Include(s => s.StallOwner)
+                    .FirstOrDefault();
+            }
+
+            if (stall == null)
+                return NotFound("No stall found.");
+
+            return View(stall);
+        }
+
+        public IActionResult ManageMenu()
+        {
+            var stallId = GetStallId();
+
+            var items = _context.MenuItems
+                .Include(m => m.Stall)
+                .Where(m => m.StallId == stallId)
+                .OrderBy(m => m.ItemId)
+                .ToList();
+
+            ViewBag.TotalItems = items.Count;
+            ViewBag.AvailableItems = items.Count(i => i.IsAvailable == true);
+            ViewBag.UnavailableItems = items.Count(i => i.IsAvailable == false);
+
+            return View(items);
+        }
+
+        [HttpGet]
+        public IActionResult GetItem(int id)
+        {
+            var item = _context.MenuItems.FirstOrDefault(x => x.ItemId == id);
+            if (item == null)
+                return Json(null);
+
+            return Json(new {
+                item.ItemId,
+                item.ItemName,
+                item.Category,
+                item.Price,
+                item.IsAvailable,
+                item.StallId,
+                item.Image
+            });
+        }
+
+        [HttpPost]
+        public IActionResult SaveItem([FromBody] MenuItem item)
+        {
+            if (item == null)
+                return Json(false);
+
+            if (item.ItemId == 0)
+            {
+                item.StallId = GetStallId() ?? 0;
+                _context.MenuItems.Add(item);
+            }
+            else
+            {
+                var existing = _context.MenuItems.FirstOrDefault(x => x.ItemId == item.ItemId);
+
+                if (existing != null)
+                {
+                    existing.ItemName = item.ItemName;
+                    existing.Category = item.Category;
+                    existing.Price = item.Price;
+                    existing.IsAvailable = item.IsAvailable;
+                }
+            }
+
+            _context.SaveChanges();
+
+            return Json(true);
+        }
+
+        [HttpGet]
+        [HttpPost]
+        public IActionResult DeleteItem(int id)
+        {
+            var item = _context.MenuItems.Find(id);
+
+            if (item != null)
+            {
+                _context.MenuItems.Remove(item);
+                _context.SaveChanges();
+            }
+
+            if (Request.Method == "POST") return Json(true);
+            return RedirectToAction("ManageMenu");
+        }
+
+
+        public IActionResult ToggleStatus(int id)
+        {
+            var item = _context.MenuItems.FirstOrDefault(x => x.ItemId == id);
+            if (item == null)
+            {
+                if (Request.Method == "POST") return Json(false);
+                return RedirectToAction("ManageMenu");
+            }
+
+            item.IsAvailable = !item.IsAvailable;
+            _context.SaveChanges();
+
+            if (Request.Method == "POST") return Json(true);
+            return RedirectToAction("ManageMenu");
+        }
+
+        public IActionResult ViewOrder()
+        {
+            var stallId = GetStallId();
+
+            var orders = _context.Orders
+                .Include(o => o.Student)
+                .Where(o => o.StallId == stallId)
+                .OrderByDescending(o => o.OrderDate)
+                .ToList();
+
+            return View(orders);
+        }
+
+        public IActionResult SalesSummary()
+        {
+            var today = DateTime.Today;
+
+            var orders = _context.Orders.ToList();
+
+            ViewBag.TotalOrders = orders.Count;
+            ViewBag.TodayRevenue = orders.Sum(o => o.TotalAmount);
+            ViewBag.ItemsSold = _context.OrderItems.Sum(x => x.Quantity);
+
+            // 🔥 FIXED Hourly Data (NO EF ERROR)
+            var rawData = _context.Orders
+                .Where(o => o.OrderDate.Date == today)
+                .GroupBy(o => o.OrderDate.Hour)
+                .Select(g => new
+                {
+                    Hour = g.Key,
+                    Revenue = g.Sum(x => x.TotalAmount)
+                })
+                .ToList();
+
+            var hourlyData = rawData
+                .Select(x => new HourlySalesVM
+                {
+                    Hour = DateTime.Today.AddHours(x.Hour).ToString("hh tt"),
+                    Revenue = x.Revenue
+                })
+                .OrderBy(x => DateTime.Parse(x.Hour))
+                .ToList();
+
+            ViewBag.HourlyData = hourlyData;
+
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult ChangeOrderStatus(int orderId, string status)
+        {
+            var order = _context.Orders.FirstOrDefault(o => o.OrderId == orderId);
+
+            if (order != null)
+            {
+                order.Status = status;
+                _context.SaveChanges();
+            }
+
+            return RedirectToAction("UpdateOrderStatus");
+        }
+    }
+}

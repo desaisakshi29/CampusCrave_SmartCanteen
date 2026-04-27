@@ -1,0 +1,32 @@
+﻿using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace CampusCrave_SmartCanteen.Models
+{
+    public class Order
+    {
+        [Key]
+        public int OrderId { get; set; }
+
+        public string OrderNumber { get; set; }
+
+        public int StudentId { get; set; }
+
+        public int StallId { get; set; }
+
+        public string Items { get; set; }
+
+        public decimal TotalAmount { get; set; }
+
+        public DateTime OrderDate { get; set; } = DateTime.Now;
+
+        public string Status { get; set; } = "Pending";
+
+        [ForeignKey("StudentId")]
+        public Student Student { get; set; }
+
+        [ForeignKey("StallId")]
+        public Stall Stall { get; set; }
+    }
+}

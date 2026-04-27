@@ -1,0 +1,43 @@
+﻿@{
+    Layout = null;
+}
+
+<link rel="stylesheet" href="~/css/register-student.css" />
+
+<div class="register-container">
+
+    <div class="register-card">
+
+        <div style="text-align:center;margin-bottom:15px;">
+            <img src="/images/logo.png" width="60">
+        </div>
+
+        <h2>Student Login</h2>
+        <p class="subtitle">Access your CampusCrave account</p>
+
+        <form method="post" action="/Account/Login">
+
+            <div class="form-group">
+                <label>College ID *</label>
+                <input type="text" name="CollegeId" placeholder="Enter your college ID" required />
+            </div>
+
+            <div class="form-group">
+                <label>Password *</label>
+                <input type="password" name="Password" placeholder="Enter your password" required />
+            </div>
+
+            <button type="submit" class="register-btn">
+                Login
+            </button>
+
+            <p class="login-link">
+                Don't have an account?
+                <a href="/Account/Register">Register here</a>
+            </p>
+
+        </form>
+
+    </div>
+
+</div>

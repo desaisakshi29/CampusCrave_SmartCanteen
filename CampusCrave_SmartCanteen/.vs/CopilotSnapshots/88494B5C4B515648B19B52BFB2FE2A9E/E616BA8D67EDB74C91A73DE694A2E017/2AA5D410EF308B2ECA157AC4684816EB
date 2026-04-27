@@ -1,0 +1,70 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using CampusCrave_SmartCanteen.Data;
+using CampusCrave_SmartCanteen.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace CampusCrave_SmartCanteen.Controllers
+{
+    public class StallController : Controller
+    {
+        private readonly ApplicationDbContext _context;
+
+        public StallController(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
+        public IActionResult Dashboard()
+        {
+            var stall = _context.Stalls
+                .Include(s => s.StallOwner)
+                .FirstOrDefault();
+
+            if (stall != null)
+            {
+                ViewBag.StallName = stall.StallName;
+                ViewBag.OwnerName = stall.StallOwner?.FullName;
+            }
+
+            var orders = _context.Orders
+                .OrderByDescending(o => o.OrderDate)
+                .ToList();
+
+            ViewBag.TotalOrders = orders.Count;
+
+            return View(orders);
+        }
+
+        public IActionResult Profile()
+        {
+            // Try to get StallId from session (when a stall owner is logged in)
+            var stallId = HttpContext.Session.GetInt32("StallId");
+
+            Stall stall;
+
+            if (stallId != null)
+            {
+                stall = _context.Stalls
+                    .Include(s => s.StallOwner)
+                    .FirstOrDefault(s => s.StallId == stallId.Value);
+            }
+            else
+            {
+                // No stall logged in — fallback to first stall so the profile page is accessible
+                stall = _context.Stalls
+                    .Include(s => s.StallOwner)
+                    .FirstOrDefault();
+            }
+
+            if (stall == null)
+            {
+                return NotFound("No stall found.");
+            }
+
+            ViewBag.StallName = stall.StallName;
+            ViewBag.OwnerName = stall.StallOwner?.FullName;
+
+            return View(stall);
+        }
+    }
+}

@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+
+    <title>CampusCrave Admin</title>
+
+    <link rel="stylesheet" href="~/css/admin.css">
+
+</head>
+
+<body>
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <button class="menu-toggle" onclick="toggleSidebar()">
+            ☰
+        </button>
+
+        <div class="logo">
+
+            <img src="~/images/logo.png" alt="Campus Crave Logo" class="site-logo" />
+
+            <div>
+                <div class="logo-title">Campus Crave - Smart Canteen System</div>
+            </div>
+
+        </div>
+
+        <div class="admin-area">
+
+            <div class="admin-info">
+                <b>Admin User</b>
+                <br>
+                <small>System Administrator</small>
+            </div>
+
+            <button class="logout-btn">Logout</button>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN LAYOUT -->
+
+    <div class="layout">
+
+        <!-- SIDEBAR -->
+
+        <div class="sidebar">
+
+            <a asp-controller="Admin" asp-action="Dashboard"
+               class="@(ViewContext.RouteData.Values["action"].ToString() == "Dashboard" ? "active" : "")">
+                Dashboard
+            </a>
+
+            <a asp-controller="Admin" asp-action="Students"
+               class="@(ViewContext.RouteData.Values["action"].ToString() == "Students" ? "active" : "")">
+                Manage Students
+            </a>
+
+            <a asp-controller="Admin" asp-action="StallOwners"
+               class="@(ViewContext.RouteData.Values["action"].ToString() == "StallOwners" ? "active" : "")">
+                Manage Stall Owners
+            </a>
+
+            <a asp-controller="Admin" asp-action="Stalls"
+               class="@(ViewContext.RouteData.Values["action"].ToString() == "Stalls" ? "active" : "")">
+                Manage Stalls
+            </a>
+
+            <a asp-controller="Admin" asp-action="MenuItems"
+               class="@(ViewContext.RouteData.Values["action"].ToString() == "MenuItems" ? "active" : "")">
+                Manage Menu Items
+            </a>
+
+            <a asp-controller="Admin" asp-action="Reports"
+               class="@(ViewContext.RouteData.Values["action"].ToString() == "Reports" ? "active" : "")">
+                View Reports
+            </a>
+
+        </div>
+
+
+        <!-- CONTENT -->
+
+        <div class="content">
+
+            @RenderBody()
+
+        </div>
+
+    </div>
+
+</body>
+</html>
+
+<script>
+
+    function toggleSidebar(){
+
+        let sidebar = document.querySelector(".sidebar");
+
+        sidebar.classList.toggle("hidden");
+
+    }
+
+</script>

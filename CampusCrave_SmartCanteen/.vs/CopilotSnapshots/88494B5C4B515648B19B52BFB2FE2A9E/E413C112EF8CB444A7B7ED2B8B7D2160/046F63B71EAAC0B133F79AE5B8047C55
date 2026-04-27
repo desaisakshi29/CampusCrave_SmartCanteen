@@ -1,0 +1,177 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using CampusCrave_SmartCanteen.Data;
+using CampusCrave_SmartCanteen.Models;
+using System.Security.Cryptography;
+using System.Text;
+using System.Linq;
+
+namespace CampusCrave_SmartCanteen.Controllers
+{
+    public class AccountController : Controller
+    {
+        private readonly ApplicationDbContext _context;
+
+        public AccountController(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
+        // ================= LOGIN =================
+
+        public IActionResult Login()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult Login(string CollegeId, string Password)
+        {
+            ViewData["CollegeId"] = CollegeId;
+
+            // ===== ADMIN LOGIN =====
+            if (!string.IsNullOrEmpty(CollegeId) && !string.IsNullOrEmpty(Password) &&
+                CollegeId == "admin@123" && Password == "admin123")
+            {
+                HttpContext.Session.SetString("AdminName", "Admin");
+                HttpContext.Session.SetString("IsAdmin", "true");
+
+                return RedirectToAction("Dashboard", "Admin");
+            }
+
+            if (string.IsNullOrEmpty(CollegeId))
+            {
+                ViewData["CollegeIdError"] = "College ID or Email is required.";
+                return View();
+            }
+
+            if (string.IsNullOrEmpty(Password))
+            {
+                ViewData["PasswordError"] = "Password is required.";
+                return View();
+            }
+
+            string hashedPassword = HashPassword(Password);
+            string loginId = CollegeId.Trim().ToLower();
+
+            // ===== STALL OWNER LOGIN =====
+            var stallOwner = _context.StallOwners.ToList().FirstOrDefault(s => s.Email.ToLower() == loginId);
+
+            if (stallOwner != null && stallOwner.PasswordHash == hashedPassword)
+            {
+                HttpContext.Session.SetInt32("OwnerId", stallOwner.OwnerId);
+                HttpContext.Session.SetString("OwnerName", stallOwner.FullName);
+                HttpContext.Session.SetString("SessionStallName", stallOwner.StallName ?? "My Stall");
+                
+                var stall = _context.Stalls.FirstOrDefault(s => s.OwnerId == stallOwner.OwnerId);
+                if (stall != null)
+                {
+                    HttpContext.Session.SetInt32("StallId", stall.StallId);
+                    HttpContext.Session.SetString("SessionStallName", stall.StallName);
+                }
+
+                return RedirectToAction("Dashboard", "Stall");
+            }
+
+            // ===== STUDENT LOGIN =====
+            var student = _context.Students.ToList().FirstOrDefault(s => s.Email.ToLower() == loginId);
+
+            if (student != null && student.PasswordHash == hashedPassword)
+            {
+                HttpContext.Session.SetInt32("StudentId", student.StudentId);
+                HttpContext.Session.SetString("StudentName", student.FullName);
+
+                return RedirectToAction("Dashboard", "Student", new { studentId = student.StudentId });
+            }
+
+            // ===== INVALID =====
+            ViewData["PasswordError"] = "Invalid login credentials.";
+            return View();
+        }
+
+        // ================= REGISTER STALL =================
+
+        [HttpGet]
+        public IActionResult Register_Stall()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult Register_Stall(
+            string FullName,
+            string Email,
+            string PhoneNumber,
+            string StallName,
+            string Password,
+            string ConfirmPassword)
+        {
+            if (Password != ConfirmPassword)
+            {
+                ViewBag.Error = "Passwords do not match";
+                return View();
+            }
+
+            var exist = _context.StallOwners
+                .FirstOrDefault(x => x.Email.ToLower() == Email.ToLower());
+
+            if (exist != null)
+            {
+                ViewBag.Error = "Email already exists";
+                return View();
+            }
+
+            string hashedPassword = HashPassword(Password);
+
+            // ✅ CREATE OWNER
+            var owner = new StallOwner
+            {
+                FullName = FullName,
+                Email = Email,
+                PhoneNumber = PhoneNumber,
+                StallName = StallName,
+                PasswordHash = hashedPassword,
+                ProfileImage = "default.png",
+                AccountStatus = true,
+                CreatedAt = DateTime.Now
+            };
+
+            _context.StallOwners.Add(owner);
+            _context.SaveChanges();
+
+            // ✅ CREATE STALL
+            var stall = new Stall
+            {
+                StallName = StallName,
+                OwnerId = owner.OwnerId,
+                Cuisine = "General",
+                Contact = PhoneNumber,
+                Status = true,
+                CreatedAt = DateTime.Now
+            };
+
+            _context.Stalls.Add(stall);
+            _context.SaveChanges();
+
+            return RedirectToAction("Login");
+        }
+
+        // ================= HASH PASSWORD =================
+
+        private string HashPassword(string password)
+        {
+            using (SHA256 sha = SHA256.Create())
+            {
+                var bytes = Encoding.UTF8.GetBytes(password);
+                return Convert.ToBase64String(sha.ComputeHash(bytes));
+            }
+        }
+
+        // ================= LOGOUT =================
+
+        public IActionResult Logout()
+        {
+            HttpContext.Session.Clear();
+            return RedirectToAction("Login");
+        }
+    }
+}

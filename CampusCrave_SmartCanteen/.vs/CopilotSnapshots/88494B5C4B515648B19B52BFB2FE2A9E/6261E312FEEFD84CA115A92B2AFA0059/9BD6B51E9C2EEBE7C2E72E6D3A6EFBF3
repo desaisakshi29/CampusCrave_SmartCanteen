@@ -1,0 +1,191 @@
+﻿@model IEnumerable<CampusCrave_SmartCanteen.Models.Stall>
+
+@{
+    Layout = "~/Views/Shared/_StudentLayout.cshtml";
+}
+
+<div class="page-header">
+
+    <a href="/Student/Dashboard" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+    <h2>Campus Stalls</h2>
+    <p>Browse all available food stalls on campus</p>
+
+</div>
+
+
+<!-- SEARCH + FILTER -->
+
+<div class="search-container">
+
+    <input type="text" id="stallSearch" placeholder="Search stalls..." />
+
+    <div class="filter-buttons">
+
+        <button onclick="filterAll()" class="filter-btn active">
+            All Stalls
+        </button>
+
+        <button onclick="filterOpen()" class="filter-btn">
+            Open Now
+        </button>
+
+        <button onclick="filterTop()" class="filter-btn">
+            Top Rated
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- STALL GRID -->
+
+<div class="stalls-grid">
+
+    @foreach (var stall in Model)
+    {
+
+        <div class="stall-card" data-status="@stall.Status">
+
+            <div class="stall-header">
+
+                <div class="stall-icon">
+                    <img src="@stall.StallImage" />
+                </div>
+
+                <div class="stall-title">
+
+                    <h3>@stall.StallName</h3>
+                    <p>Owner: @stall.OwnerId</p>
+
+                </div>
+
+                <div class="stall-status">
+
+                    @if (stall.Status)
+                    {
+                        <span class="badge-open">Open</span>
+                    }
+                    else
+                    {
+                        <span class="badge-closed">Closed</span>
+                    }
+
+                </div>
+
+            </div>
+
+
+            <div class="stall-rating">
+
+                ⭐ <span class="rating">4.5</span>
+
+                <span class="orders">
+                    @stall.TotalOrders orders
+                </span>
+
+            </div>
+
+
+            <div class="stall-info">
+
+                <span class="cuisine-tag">
+                    @stall.Cuisine
+                </span>
+
+                <span class="time">
+                    🕒 8:00 AM - 6:00 PM
+                </span>
+
+            </div>
+
+
+            <div class="specialities">
+
+                <span>Dosa</span>
+                <span>Idli</span>
+                <span>Vada</span>
+                <span>Uttapam</span>
+
+            </div>
+
+
+            <div class="stall-buttons">
+
+                <a href="/Student/Menu/@stall.StallId" class="btn-view">
+                    View Menu
+                </a>
+
+                <a href="/Student/Order/@stall.StallId" class="btn-order">
+                    Order Now
+                </a>
+
+            </div>
+
+        </div>
+
+    }
+
+</div>
+
+
+
+<!-- SEARCH SCRIPT -->
+
+<script>
+
+    document.getElementById("stallSearch").addEventListener("keyup", function(){
+
+    let filter = this.value.toLowerCase();
+
+    let cards = document.querySelectorAll(".stall-card");
+
+    cards.forEach(card => {
+
+    let text = card.innerText.toLowerCase();
+
+    card.style.display = text.includes(filter) ? "" : "none";
+
+    });
+
+    });
+
+
+
+    function filterAll(){
+
+    let cards = document.querySelectorAll(".stall-card");
+
+    cards.forEach(card => card.style.display = "");
+
+    }
+
+
+
+    function filterOpen(){
+
+    let cards = document.querySelectorAll(".stall-card");
+
+    cards.forEach(card => {
+
+    if(card.dataset.status == "True")
+    card.style.display = "";
+    else
+    card.style.display = "none";
+
+    });
+
+    }
+
+
+
+    function filterTop(){
+
+    alert("Top rated filter coming later");
+
+    }
+
+</script>

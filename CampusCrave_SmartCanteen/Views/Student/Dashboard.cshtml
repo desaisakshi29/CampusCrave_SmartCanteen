@@ -1,0 +1,124 @@
+﻿@model dynamic
+
+@{
+    Layout = "~/Views/Shared/_StudentLayout.cshtml";
+}
+
+<div class="page-header">
+
+    <div>
+        <h2>Welcome back, Student!</h2>
+        <p style="color:#777;">Here's what's happening with your orders today.</p>
+    </div>
+
+</div>
+
+<!-- DASHBOARD CARDS -->
+
+<div class="cards">
+
+    <div class="card">
+
+        <div class="card-icon blue">
+            <i class="fa-solid fa-bag-shopping"></i>
+        </div>
+
+        <div>
+            <div class="card-title">Total Orders</div>
+            <div class="card-value">@ViewBag.TotalOrders</div>
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="card-icon orange">
+            <i class="fa-solid fa-clock"></i>
+        </div>
+
+        <div>
+            <div class="card-title">Pending Orders</div>
+            <div class="card-value">@ViewBag.PendingOrders</div>
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="card-icon green">
+            <i class="fa-solid fa-check"></i>
+        </div>
+
+        <div>
+            <div class="card-title">Ready Orders</div>
+            <div class="card-value">@ViewBag.ReadyOrders</div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- RECENT ORDERS -->
+
+<h3 style="margin-top:30px;">Recent Orders</h3>
+
+<table>
+
+    <thead>
+
+        <tr>
+
+            <th>Order ID</th>
+            <th>Items</th>
+            <th>Amount</th>
+            <th>Pickup Time</th>
+            <th>Status</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var order in ViewBag.RecentOrders)
+        {
+
+            <tr>
+
+                <td>ORD @order.OrderNumber</td>
+
+                <td>@order.Items</td>
+
+                <td>₹@order.TotalAmount</td>
+
+                <td>@order.OrderDate.ToShortTimeString()</td>
+
+                <td>
+
+                    @if (order.Status == "Ready")
+                    {
+                        <span class="status status-ready">Ready</span>
+                    }
+                    else if (order.Status == "Preparing")
+                    {
+
+                        <span class="status status-preparing">Preparing</span>
+                    }
+                    else
+                    {
+
+                        <span class="status status-pending">Pending</span>
+                    }
+
+                </td>
+
+            </tr>
+
+        }
+
+    </tbody>
+
+</table>

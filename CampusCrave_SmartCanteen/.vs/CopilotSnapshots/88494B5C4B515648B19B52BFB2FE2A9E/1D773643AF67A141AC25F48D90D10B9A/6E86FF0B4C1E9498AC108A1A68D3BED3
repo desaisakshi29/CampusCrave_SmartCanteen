@@ -1,0 +1,239 @@
+﻿@model List<CampusCrave_SmartCanteen.Models.MenuItem>
+
+@{
+    Layout = "~/Views/Shared/_StallLayout.cshtml";
+}
+
+<div class="menu-page">
+
+    <a asp-action="Dashboard" class="back-link">← Back to Dashboard</a>
+
+    <div class="menu-header">
+
+        <div>
+            <h2>Manage Menu Items</h2>
+            <p>Add, edit, or remove items from your menu</p>
+        </div>
+
+        <button class="add-btn" id="openAddModal">
+            + Add New Item
+        </button>
+
+    </div>
+
+
+    <!-- STAT CARDS -->
+
+    <div class="menu-cards">
+
+        <div class="card">
+            <div>
+                <p>Total Items</p>
+                <h3>@ViewBag.TotalItems</h3>
+            </div>
+            <div class="icon blue">🍽️</div>
+        </div>
+
+        <div class="card">
+            <div>
+                <p>Available</p>
+                <h3 class="green">@ViewBag.AvailableItems</h3>
+            </div>
+            <div class="icon green-bg">✔</div>
+        </div>
+
+        <div class="card">
+            <div>
+                <p>Unavailable</p>
+                <h3 class="red">@ViewBag.UnavailableItems</h3>
+            </div>
+            <div class="icon red-bg">✖</div>
+        </div>
+
+    </div>
+
+
+    <!-- MENU TABLE -->
+
+    <div class="menu-table-card">
+
+        <div class="table-header">
+
+            <h3>Menu Items</h3>
+
+            <input type="text" placeholder="Search items..." class="search-box">
+
+        </div>
+
+
+        <table class="menu-table">
+
+            <thead>
+
+                <tr>
+                    <th>ITEM ID</th>
+                    <th>NAME</th>
+                    <th>CATEGORY</th>
+                    <th>PRICE</th>
+                    <th>STATUS</th>
+                    <th>ACTIONS</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+
+                    <tr>
+
+                        <td>#@item.ItemId</td>
+
+                        <td>@item.ItemName</td>
+
+                        <td>@item.Category</td>
+
+                        <td>₹@item.Price</td>
+                        <td>
+
+                            <button class="status-toggle"
+                                    data-id="@item.ItemId"
+                                    data-status="@item.IsAvailable">
+
+                                @if (item.IsAvailable)
+                                {
+                                    <span class="status available">Available</span>
+                                }
+                                else
+                                {
+                                    <span class="status unavailable">Unavailable</span>
+                                }
+
+                            </button>
+
+                        </td>
+
+                        <td>
+
+                            <a asp-action="EditItem" asp-route-id="@item.ItemId"
+                               class="btn-edit">Edit</a>
+
+                            <button class="btn-delete deleteItem"
+                                    data-id="@item.ItemId">
+                                Delete
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<div id="itemModal" class="modal">
+
+    <div class="modal-content">
+
+        <h3 id="modalTitle">Add Menu Item</h3>
+
+        <input type="hidden" id="itemId" />
+
+        <label>Name</label>
+        <input type="text" id="itemName" />
+
+        <label>Category</label>
+        <input type="text" id="itemCategory" />
+
+        <label>Price</label>
+        <input type="number" id="itemPrice" />
+
+        <button id="saveItem" class="btn-save">
+            Save
+        </button>
+
+        <button onclick="closeModal()" class="btn-cancel">
+            Cancel
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+    $(document).on("click",".status-toggle",function(){
+
+        var id = $(this).data("id");
+
+        $.post("/Stall/ToggleStatus",{ id:id },function(){
+            location.reload();
+        });
+
+    });
+
+        
+
+    $("#openAddModal").click(function(){
+
+        $("#modalTitle").text("Add Menu Item");
+
+        $("#itemId").val("");
+        $("#itemName").val("");
+        $("#itemCategory").val("");
+        $("#itemPrice").val("");
+
+        $("#itemModal").css("display","flex");
+
+    });
+
+    function closeModal(){
+        $("#itemModal").hide();
+    }
+
+        
+    $("#saveItem").click(function(){
+
+    var item={
+        ItemId:$("#itemId").val(),
+        ItemName:$("#itemName").val(),
+        Category:$("#itemCategory").val(),
+        Price:$("#itemPrice").val()
+    };
+
+    $.ajax({
+    url:"/Stall/SaveItem",
+    type:"POST",
+    data:item,
+    success:function(){
+    location.reload();
+    }
+    });
+
+    });
+
+    $(".deleteItem").click(function(){
+
+    if(confirm("Delete this item?")){
+
+    var id=$(this).data("id");
+
+    $.post("/Stall/DeleteItem",{id:id},function(){
+    location.reload();
+    });
+
+    }
+
+    });
+
+</script>
+
+

@@ -1,0 +1,326 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|c:\\users\\merja\\documents\\campuscrave_smartcanteen\\campuscrave_smartcanteen\\views\\student\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|solutionrelative:views\\student\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|c:\\users\\merja\\documents\\campuscrave_smartcanteen\\campuscrave_smartcanteen\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|c:\\users\\merja\\documents\\campuscrave_smartcanteen\\campuscrave_smartcanteen\\views\\student\\myorders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|solutionrelative:views\\student\\myorders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|c:\\users\\merja\\documents\\campuscrave_smartcanteen\\campuscrave_smartcanteen\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|c:\\users\\merja\\documents\\campuscrave_smartcanteen\\campuscrave_smartcanteen\\campuscrave_smartcanteen.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|",
+      "RelativeMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|solutionrelative:campuscrave_smartcanteen.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|c:\\users\\merja\\documents\\campuscrave_smartcanteen\\campuscrave_smartcanteen\\views\\stall\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|solutionrelative:views\\stall\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|c:\\users\\merja\\documents\\campuscrave_smartcanteen\\campuscrave_smartcanteen\\structuretree.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|solutionrelative:structuretree.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|c:\\users\\merja\\documents\\campuscrave_smartcanteen\\campuscrave_smartcanteen\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|solutionrelative:appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|c:\\users\\merja\\documents\\campuscrave_smartcanteen\\campuscrave_smartcanteen\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|solutionrelative:views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|c:\\users\\merja\\documents\\campuscrave_smartcanteen\\campuscrave_smartcanteen\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|solutionrelative:views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|c:\\users\\merja\\documents\\campuscrave_smartcanteen\\campuscrave_smartcanteen\\views\\student\\stalls.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|solutionrelative:views\\student\\stalls.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|c:\\users\\merja\\documents\\campuscrave_smartcanteen\\campuscrave_smartcanteen\\views\\student\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|solutionrelative:views\\student\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|c:\\users\\merja\\documents\\campuscrave_smartcanteen\\campuscrave_smartcanteen\\views\\student\\menu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|solutionrelative:views\\student\\menu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|c:\\users\\merja\\documents\\campuscrave_smartcanteen\\campuscrave_smartcanteen\\views\\stall\\vieworder.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|solutionrelative:views\\stall\\vieworder.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|c:\\users\\merja\\documents\\campuscrave_smartcanteen\\campuscrave_smartcanteen\\views\\stall\\updateorderstatus.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|solutionrelative:views\\stall\\updateorderstatus.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|c:\\users\\merja\\documents\\campuscrave_smartcanteen\\campuscrave_smartcanteen\\views\\stall\\salessummary.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|solutionrelative:views\\stall\\salessummary.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|c:\\users\\merja\\documents\\campuscrave_smartcanteen\\campuscrave_smartcanteen\\views\\stall\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|solutionrelative:views\\stall\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|c:\\users\\merja\\documents\\campuscrave_smartcanteen\\campuscrave_smartcanteen\\views\\stall\\managemenu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4DB559BC-9398-4EFE-A938-0FBA96F0A29E}|CampusCrave_SmartCanteen.csproj|solutionrelative:views\\stall\\managemenu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 749,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Views\\Student\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "Views\\Student\\Dashboard.cshtml",
+              "ToolTip": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Views\\Student\\Dashboard.cshtml",
+              "RelativeToolTip": "Views\\Student\\Dashboard.cshtml",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAcwHUAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-23T03:52:13.581Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-23T04:07:54.62Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAAC0AAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-23T04:11:28.626Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Views\\Stall\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "Views\\Stall\\Dashboard.cshtml",
+              "ToolTip": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Views\\Stall\\Dashboard.cshtml",
+              "RelativeToolTip": "Views\\Stall\\Dashboard.cshtml",
+              "ViewState": "AgIAAJIAAAAAAAAAAAAuwLsAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-23T03:44:02.42Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MyOrders.cshtml",
+              "DocumentMoniker": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Views\\Student\\MyOrders.cshtml",
+              "RelativeDocumentMoniker": "Views\\Student\\MyOrders.cshtml",
+              "ToolTip": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Views\\Student\\MyOrders.cshtml",
+              "RelativeToolTip": "Views\\Student\\MyOrders.cshtml",
+              "ViewState": "AgIAAM0AAAAAAAAAAAAgwOwAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-23T03:54:37.321Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CampusCrave_SmartCanteen",
+              "DocumentMoniker": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen.csproj",
+              "RelativeDocumentMoniker": "CampusCrave_SmartCanteen.csproj",
+              "ToolTip": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen.csproj",
+              "RelativeToolTip": "CampusCrave_SmartCanteen.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-04-24T04:44:04.956Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "appsettings.Development.json",
+              "ToolTip": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\appsettings.Development.json",
+              "RelativeToolTip": "appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-23T04:09:44.591Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "StructureTree.txt",
+              "DocumentMoniker": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\StructureTree.txt",
+              "RelativeDocumentMoniker": "StructureTree.txt",
+              "ToolTip": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\StructureTree.txt",
+              "RelativeToolTip": "StructureTree.txt",
+              "ViewState": "AgIAAJ8BAAAAAAAAAAAgwK8BAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2026-04-23T04:12:54.367Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Views\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "Views\\_ViewStart.cshtml",
+              "ToolTip": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Views\\_ViewStart.cshtml",
+              "RelativeToolTip": "Views\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-23T04:06:40.799Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Views\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "Views\\_ViewImports.cshtml",
+              "ToolTip": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Views\\_ViewImports.cshtml",
+              "RelativeToolTip": "Views\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-23T04:05:55.516Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Stalls.cshtml",
+              "DocumentMoniker": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Views\\Student\\Stalls.cshtml",
+              "RelativeDocumentMoniker": "Views\\Student\\Stalls.cshtml",
+              "ToolTip": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Views\\Student\\Stalls.cshtml",
+              "RelativeToolTip": "Views\\Student\\Stalls.cshtml",
+              "ViewState": "AgIAAJ0AAAAAAAAAAAAwwMYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-23T04:02:59.141Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Profile.cshtml",
+              "DocumentMoniker": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Views\\Student\\Profile.cshtml",
+              "RelativeDocumentMoniker": "Views\\Student\\Profile.cshtml",
+              "ToolTip": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Views\\Student\\Profile.cshtml",
+              "RelativeToolTip": "Views\\Student\\Profile.cshtml",
+              "ViewState": "AgIAAJ4AAAAAAAAAAAAwwMcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-23T03:58:43.944Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Menu.cshtml",
+              "DocumentMoniker": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Views\\Student\\Menu.cshtml",
+              "RelativeDocumentMoniker": "Views\\Student\\Menu.cshtml",
+              "ToolTip": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Views\\Student\\Menu.cshtml",
+              "RelativeToolTip": "Views\\Student\\Menu.cshtml",
+              "ViewState": "AgIAAIIAAAAAAAAAAAAwwKsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-23T03:53:45.612Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "ViewOrder.cshtml",
+              "DocumentMoniker": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Views\\Stall\\ViewOrder.cshtml",
+              "RelativeDocumentMoniker": "Views\\Stall\\ViewOrder.cshtml",
+              "ToolTip": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Views\\Stall\\ViewOrder.cshtml",
+              "RelativeToolTip": "Views\\Stall\\ViewOrder.cshtml",
+              "ViewState": "AgIAAD4AAAAAAAAAAAAwwGcAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-23T03:51:02.384Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "UpdateOrderStatus.cshtml",
+              "DocumentMoniker": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Views\\Stall\\UpdateOrderStatus.cshtml",
+              "RelativeDocumentMoniker": "Views\\Stall\\UpdateOrderStatus.cshtml",
+              "ToolTip": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Views\\Stall\\UpdateOrderStatus.cshtml",
+              "RelativeToolTip": "Views\\Stall\\UpdateOrderStatus.cshtml",
+              "ViewState": "AgIAADgAAAAAAAAAAAAwwGEAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-23T03:50:25.684Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "SalesSummary.cshtml",
+              "DocumentMoniker": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Views\\Stall\\SalesSummary.cshtml",
+              "RelativeDocumentMoniker": "Views\\Stall\\SalesSummary.cshtml",
+              "ToolTip": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Views\\Stall\\SalesSummary.cshtml",
+              "RelativeToolTip": "Views\\Stall\\SalesSummary.cshtml",
+              "ViewState": "AgIAACEAAAAAAAAAAAAwwEoAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-23T03:49:42.251Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Profile.cshtml",
+              "DocumentMoniker": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Views\\Stall\\Profile.cshtml",
+              "RelativeDocumentMoniker": "Views\\Stall\\Profile.cshtml",
+              "ToolTip": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Views\\Stall\\Profile.cshtml",
+              "RelativeToolTip": "Views\\Stall\\Profile.cshtml",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAwwDYAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-23T03:46:20.255Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "ManageMenu.cshtml",
+              "DocumentMoniker": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Views\\Stall\\ManageMenu.cshtml",
+              "RelativeDocumentMoniker": "Views\\Stall\\ManageMenu.cshtml",
+              "ToolTip": "C:\\Users\\merja\\Documents\\CampusCrave_SmartCanteen\\CampusCrave_SmartCanteen\\Views\\Stall\\ManageMenu.cshtml",
+              "RelativeToolTip": "Views\\Stall\\ManageMenu.cshtml",
+              "ViewState": "AgIAAOAAAAAAAAAAAAAwwAkBAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-23T03:45:23.937Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

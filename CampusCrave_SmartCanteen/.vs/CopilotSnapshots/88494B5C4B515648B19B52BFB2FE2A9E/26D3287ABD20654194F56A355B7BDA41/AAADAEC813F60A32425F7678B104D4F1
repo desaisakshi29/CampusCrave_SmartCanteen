@@ -1,0 +1,167 @@
+﻿@model CampusCrave_SmartCanteen.Models.StudentProfileViewModel
+
+@{
+    Layout = "~/Views/Shared/_StudentLayout.cshtml";
+}
+
+<div class="page-header">
+    <a href="/Student/Dashboard" class="back-link">← Back to Dashboard</a>
+    <h2>My Profile</h2>
+    <p>Manage your account settings and preferences</p>
+</div>
+
+
+<div class="profile-container">
+
+    <!-- LEFT PROFILE CARD -->
+
+    <div class="profile-card">
+
+        <div class="profile-avatar">
+            @(
+                !string.IsNullOrEmpty(Model.Student.ProfileImage) ?
+                Model.Student.FullName.Substring(0,1).ToUpper() :
+                Model.Student.FullName.Substring(0,1).ToUpper()
+            )
+        </div>
+
+        <h3>@Model.Student.FullName</h3>
+        <p>STU@Model.Student.StudentId</p>
+        <p>@Model.Student.Department ?? "-"</p>
+
+        <hr />
+
+        <div class="profile-stats">
+            <div>
+                <span>Total Orders</span>
+                <b>@Model.TotalOrders</b>
+            </div>
+
+            <div>
+                <span>Member Since</span>
+                <b>@Model.Student.CreatedAt.ToString("MMM yyyy")</b>
+            </div>
+
+            <div>
+                <span>Total Spent</span>
+                <b>₹@Model.TotalSpent</b>
+            </div>
+        </div>
+
+        <button class="upload-photo">
+            Upload Photo
+        </button>
+
+    </div>
+
+
+
+    <!-- RIGHT SIDE -->
+
+    <div class="profile-right">
+
+
+        <!-- PERSONAL INFO -->
+
+        <div class="profile-box">
+
+            <h3>Personal Information</h3>
+
+            <form method="post" action="/Student/Profile">
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input name="FullName" value="@Model.Student.FullName" />
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input name="Email" value="@Model.Student.Email" />
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input name="PhoneNumber" value="@Model.Student.PhoneNumber" />
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label>Department</label>
+
+                    <select name="Department">
+                        <option selected>@Model.Student.Department</option>
+                        <option>Computer Science</option>
+                        <option>IT</option>
+                        <option>Mechanical</option>
+                        <option>Civil</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Year</label>
+
+                    <select name="Year">
+                        <option selected>@Model.Student.Year</option>
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <div class="profile-buttons">
+                <button type="submit" class="save-btn">Save Changes</button>
+                <a href="/Student/Dashboard" class="cancel-btn">Cancel</a>
+            </div>
+
+            </form>
+
+        </div>
+
+
+
+        <!-- CHANGE PASSWORD -->
+
+        <div class="profile-box">
+
+            <h3>Change Password</h3>
+
+            <form method="post" action="/Student/ChangePassword">
+                <input type="hidden" name="StudentId" value="@Model.Student.StudentId" />
+                <div class="form-group">
+                    <label>Current Password</label>
+                    <input type="password" name="CurrentPassword">
+                </div>
+
+                <div class="form-group">
+                    <label>New Password</label>
+                    <input type="password" name="NewPassword">
+                </div>
+
+                <div class="form-group">
+                    <label>Confirm New Password</label>
+                    <input type="password" name="ConfirmPassword">
+                </div>
+
+                <button class="update-password">
+                    Update Password
+                </button>
+            </form>
+
+        </div>
+
+
+    </div>
+
+</div>

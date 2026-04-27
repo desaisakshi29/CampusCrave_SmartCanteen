@@ -1,0 +1,693 @@
+﻿body {
+    margin: 0;
+    font-family: Segoe UI;
+    background: #f4f6f9;
+}
+
+/* HEADER */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 15px 30px;
+    border-bottom: 1px solid #eee;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-circle {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(45deg,#ffb347,#ff7a00);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+}
+
+.brand h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.brand span {
+    font-size: 13px;
+    color: #777;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.stall-info {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+}
+
+.logout-btn {
+    background: #ff4d4d;
+    color: white;
+    padding: 8px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+/* LAYOUT */
+
+.main-layout {
+    display: flex;
+    height: calc(100vh - 70px);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 260px;
+    background: white;
+    padding: 20px;
+    border-right: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.menu-item {
+    padding: 14px 18px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    display: block;
+}
+
+    .menu-item:hover {
+        background: #f2f2f2;
+    }
+
+    .menu-item.active {
+        background: #ff7a00;
+        color: white;
+    }
+
+/* CONTENT */
+
+.content {
+    flex: 1;
+    padding: 30px;
+}
+
+.profile-container {
+    background: #f4f6f9;
+    padding: 20px;
+}
+
+.profile-card {
+    display: flex;
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    gap: 40px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+/* LEFT SIDE */
+
+.profile-left {
+    width: 250px;
+    text-align: center;
+}
+
+.profile-avatar {
+    width: 80px;
+    height: 80px;
+    background: #ff7a00;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 30px;
+    margin: auto;
+    margin-bottom: 15px;
+}
+
+/* RIGHT SIDE */
+
+.profile-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.profile-field {
+    display: flex;
+    flex-direction: column;
+}
+
+    .profile-field label {
+        font-size: 13px;
+        color: #666;
+        margin-bottom: 4px;
+    }
+
+    .profile-field input {
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+    }
+
+.save-btn {
+    background: #ff7a00;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.page-title {
+    margin-bottom: 20px;
+}
+
+/* CARDS */
+
+.cards {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+    .card p {
+        margin: 0;
+        color: #777;
+    }
+
+    .card h3 {
+        margin: 5px 0;
+        font-size: 28px;
+    }
+
+.orange {
+    color: #ff6a00;
+}
+
+.gold {
+    color: #e6a400;
+}
+
+.green {
+    color: #0a9f42;
+}
+
+/* ICONS */
+
+.icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.blue {
+    background: #d9e7ff;
+}
+
+.yellow {
+    background: #ffe8c8;
+}
+
+.sand {
+    background: #fff4c8;
+}
+
+.green-bg {
+    background: #d9f4e3;
+}
+
+/* ORDERS TABLE */
+
+.orders-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+    .orders-table th {
+        text-align: left;
+        font-size: 13px;
+        color: #777;
+        padding: 14px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .orders-table td {
+        padding: 14px;
+        border-bottom: 1px solid #eee;
+    }
+
+/* STATUS */
+
+.status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+    .status.preparing {
+        background: #fff1c2;
+        color: #9a7200;
+    }
+
+    .status.new {
+        background: #dce6ff;
+        color: #2558ff;
+    }
+
+/* BUTTONS */
+
+.btn-ready {
+    background: #17b84a;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.btn-start {
+    background: #f4a400;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* ---------- Button & Action Styles (Manage Menu improvements) ---------- */
+
+/* Add New Item button - floating, gradient, standout */
+.add-btn {
+    background: linear-gradient(90deg, #ff7a00 0%, #ffb347 100%);
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 999px;
+    border: none;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(255, 122, 0, 0.18);
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.add-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(255, 122, 0, 0.2);
+}
+
+.add-btn:active { transform: translateY(-1px); }
+
+/* Status toggle button wrapper */
+.status-toggle {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-toggle .status {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 13px;
+    transition: transform .08s ease;
+}
+
+.status-toggle:hover .status { transform: translateY(-2px); }
+
+/* Edit button - pill with icon */
+.btn-edit {
+    background: linear-gradient(90deg,#2f80ed,#60a5fa);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    transition: transform .08s ease, box-shadow .12s ease;
+}
+
+.btn-edit:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(47,128,237,0.18); }
+
+/* Delete button - outline with subtle danger color and confirmation emphasis */
+.btn-delete {
+    background: transparent;
+    color: #c62121;
+    border: 1px solid rgba(198,33,33,0.12);
+    padding: 8px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background .08s ease, color .08s ease, transform .08s ease;
+}
+
+.btn-delete:hover {
+    background: rgba(198,33,33,0.06);
+    color: #bf1f1f;
+    transform: translateY(-2px);
+}
+
+/* Action buttons: view/edit/delete */
+.action-group {
+    display: inline-flex;
+    gap: 10px;
+}
+
+.btn-view {
+    background: #2b9cfb;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 6px 18px rgba(43,156,251,0.18);
+    cursor: pointer;
+}
+
+.btn-view i { font-size: 14px; }
+
+.btn-edit {
+    background: #2bb14c;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 6px 18px rgba(43,177,76,0.14);
+    cursor: pointer;
+}
+
+.btn-edit i { font-size: 14px; }
+
+.btn-delete {
+    background: #ff5860;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 6px 18px rgba(255,88,96,0.12);
+    cursor: pointer;
+}
+
+.btn-delete i { font-size: 14px; }
+
+.status-pill {
+    background: #ecfdf5;
+    color: #16a34a;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    display: inline-block;
+}
+
+/* Apply the new action-group layout to the table row actions */
+.menu-table td:last-child .action-group { justify-content: flex-end; }
+
+/* smaller spacing for table actions */
+.menu-table td:last-child { padding-right: 20px; }
+/* Small responsive tweaks */
+@media(max-width:900px) {
+    .menu-cards { flex-direction: column; }
+    .menu-table td, .menu-table th { padding: 10px; }
+    .menu-table tbody tr:hover { transform: none; box-shadow: none; }
+}
+
+/* helper icon style for buttons (if you want to add small icons) */
+.btn-edit::before, .add-btn::before, .btn-delete::before {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
+    text-align: center;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.btn-edit::before { content: "✎"; margin-right:6px; }
+.btn-delete::before { content: "🗑"; margin-right:6px; }
+.add-btn::before { content: "+"; font-weight: 900; }
+
+/* end of ManageMenu button styles */
+
+
+
+/* PAGE */
+.menu-page {
+    padding: 30px;
+}
+
+/* HEADER */
+.menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+    .menu-header h2 {
+        font-size: 28px;
+        font-weight: 600;
+    }
+
+    .menu-header p {
+        color: #777;
+        margin-top: 5px;
+    }
+
+/* BACK LINK */
+.back-link {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: #ff6a00;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+/* ADD BUTTON */
+.add-btn {
+    background: linear-gradient(45deg, #ff7a18, #ffb347);
+    border: none;
+    padding: 12px 22px;
+    color: white;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* CARDS */
+.menu-cards {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.card {
+    flex: 1;
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+    .card p {
+        color: #777;
+    }
+
+    .card h3 {
+        font-size: 28px;
+        margin-top: 10px;
+    }
+
+.green {
+    color: #16a34a;
+}
+
+.red {
+    color: #dc2626;
+}
+
+/* SEARCH */
+.search-box {
+    width: 300px;
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    margin-bottom: 15px;
+}
+
+/* TABLE */
+.menu-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+    .menu-table th {
+        text-align: left;
+        padding: 15px;
+        background: #f8f9fb;
+        color: #666;
+        font-size: 14px;
+    }
+
+    .menu-table td {
+        padding: 15px;
+        border-top: 1px solid #eee;
+    }
+
+/* STATUS */
+.status-badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+    .status-badge.active {
+        background: #dcfce7;
+        color: #16a34a;
+    }
+
+    .status-badge.inactive {
+        background: #fee2e2;
+        color: #dc2626;
+    }
+
+/* ACTION BUTTONS */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+    .btn.view {
+        background: #3b82f6;
+    }
+
+    .btn.edit {
+        background: #16a34a;
+    }
+
+    .btn.delete {
+        background: #ef4444;
+    }
+
+/* MODAL */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.4);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 400px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.close-btn {
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* FORM */
+.form-group {
+    margin-bottom: 12px;
+}
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+    }

@@ -1,0 +1,56 @@
+﻿@{
+    Layout = null;
+}
+
+<link rel="stylesheet" href="~/css/Stall_register.css" />
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <div class="logo">CC</div>
+
+        <h2>Stall Registration</h2>
+        <p class="subtitle">Create your stall owner account</p>
+
+        <form method="post" action="/Account/RegisterStall">
+
+            <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" name="FullName" required />
+            </div>
+
+            <div class="form-group">
+                <label>Email *</label>
+                <input type="email" name="Email" required />
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="text" name="PhoneNumber" />
+            </div>
+
+            <div class="form-group">
+                <label>Password *</label>
+                <input type="password" name="Password" required />
+            </div>
+
+            <div class="form-group">
+                <label>Confirm Password *</label>
+                <input type="password" name="ConfirmPassword" required />
+            </div>
+
+            <button type="submit" class="auth-btn">
+                Register Stall
+            </button>
+
+            <p class="auth-link">
+                Already have an account?
+                <a href="/Account/Login">Login</a>
+            </p>
+
+        </form>
+
+    </div>
+
+</div>

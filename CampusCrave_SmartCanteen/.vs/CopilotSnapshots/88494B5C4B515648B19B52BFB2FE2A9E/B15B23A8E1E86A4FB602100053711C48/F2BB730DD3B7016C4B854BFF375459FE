@@ -1,0 +1,439 @@
+﻿@model List<CampusCrave_SmartCanteen.Models.CartItem>
+
+@{
+    Layout = "~/Views/Shared/_StudentLayout.cshtml";
+
+    var subtotal = Model.Sum(i => i.Price * i.Quantity);
+    var tax = subtotal * 0.05M;
+    var total = subtotal + tax;
+}
+
+<div class="page-header">
+    <a href="/Student/Menu" class="back-link">← Back to Menu</a>
+    <h2>Place Order</h2></br>
+    <p>Review your cart and complete your order</p>
+</div>
+
+<div class="order-container">
+
+    <!-- CART ITEMS -->
+
+    <div class="cart-section">
+
+        <h3>Cart Items (@Model.Count)</h3>
+
+        @if (Model.Count == 0)
+        {
+            <div class="empty-cart">
+                <img src="/images/empty-cart.png" width="120" />
+                <p>Your cart is empty</p>
+
+                <a href="/Student/Menu" class="browse-btn">
+                    Browse Menu
+                </a>
+            </div>
+        }
+        else
+        {
+            @foreach (var item in Model)
+            {
+                <div class="cart-item" data-price="@item.Price">
+
+                    <img src="@item.Image" class="cart-img" />
+
+                    <div class="cart-info">
+                        <h4>@item.ItemName</h4>
+                        <p>@item.StallName</p>
+                        <span class="price">₹@item.Price</span>
+                    </div>
+
+                    <div class="qty-box">
+
+                        <button class="qty-minus">-</button>
+
+                        <span class="qty">@item.Quantity</span>
+
+                        <button class="qty-plus">+</button>
+
+                    </div>
+
+                    <button class="delete-btn">🗑</button>
+
+                </div>
+            }
+        }
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+
+    <div class="order-right">
+
+        <div class="pickup-card">
+
+            <h3>Pickup Details</h3>
+
+            <div class="pickup-row">
+                <label for="pickupTime">Preferred Pickup Time</label>
+                <select id="pickupTime">
+                    <option>11:00 AM - 11:30 AM</option>
+                    <option>11:30 AM - 12:00 PM</option>
+                    <option>12:00 PM - 12:30 PM</option>
+                </select>
+            </div>
+
+            <div class="pickup-row">
+                <label for="instructions">Special Instructions (Optional)</label>
+                <textarea id="instructions" placeholder="E.g., Extra spicy, No onions..."></textarea>
+            </div>
+
+            <div class="pickup-extra">
+                <label>Contact Number (optional)</label>
+                <input type="text" id="contactNumber" placeholder="Enter phone for pickup alerts" />
+            </div>
+
+        </div>
+
+        <div class="summary-card">
+
+            <h3>Order Summary</h3>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="subtotal">₹@subtotal</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Tax (5%)</span>
+                <span id="tax">₹@tax</span>
+            </div>
+
+            <div class="summary-row total">
+                <span>Total</span>
+                <span id="total">₹@total</span>
+            </div>
+
+            <h4>Payment Method</h4>
+
+            <form method="post" action="/Student/PlaceOrder" id="placeOrderForm">
+
+                <div class="payment-option">
+                    <input type="radio" name="paymentMethod" value="UPI" checked />
+                    UPI / Online Payment
+                </div>
+
+                <div class="payment-option">
+                    <input type="radio" name="paymentMethod" value="Cash" />
+                    Cash on Pickup
+                </div>
+
+                <div class="payment-option">
+                    <input type="radio" name="paymentMethod" value="Wallet" />
+                    Campus Wallet
+                </div>
+
+                <button type="submit" class="place-order-btn">
+                    Place Order
+                </button>
+
+                <button type="button" class="download-btn" onclick="printBill()">
+                    <i class="fa-solid fa-file-pdf"></i> Download Bill
+                </button>
+
+                <button type="button" class="whatsapp-btn" id="whatsappBtn">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp Bill
+                </button>
+
+            </form>
+
+            <p class="terms">
+                By placing order, you agree to our terms & conditions
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- PRINTABLE PROVISIONAL BILL -->
+<div id="printBillArea" class="print-bill">
+    <div class="bill-header">
+        <h2>CampusCrave</h2>
+        <p>Smart Canteen System</p>
+        <p><strong>Order Estimate / Bill</strong></p>
+        <p>Date: @DateTime.Now.ToString("dd MMM yyyy, hh:mm tt")</p>
+    </div>
+
+    <table class="bill-table">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody id="printTableBody">
+            <!-- Populated by JS right before printing -->
+        </tbody>
+    </table>
+
+    <div class="bill-summary">
+        <p>Subtotal: <span id="printSubtotal"></span></p>
+        <p>Tax (5%): <span id="printTax"></span></p>
+        <h3>Total: <span id="printTotal"></span></h3>
+    </div>
+
+    <div class="bill-footer">
+        <p><strong>Payment Method:</strong> <span id="printPayment"></span></p>
+        <p><strong>Pickup Time:</strong> <span id="printPickup"></span></p>
+        <p><br />Thank you for using CampusCrave!</p>
+    </div>
+</div>
+
+<style>
+    .download-btn {
+        width: 100%;
+        padding: 12px;
+        background: #3b82f6;
+        color: #ffffff;
+        border: none;
+        border-radius: 10px;
+        font-weight: 700;
+        margin-top: 10px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+    .download-btn:hover {
+        background: #2563eb;
+    }
+    
+    #whatsappBtn {
+        width: 100%;
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .print-bill {
+        display: none;
+    }
+
+    /* Print specific CSS */
+    @@media print {
+        body * {
+            visibility: hidden;
+        }
+        .print-bill, .print-bill * {
+            visibility: visible;
+        }
+        .print-bill {
+            display: block;
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #000;
+            box-sizing: border-box;
+        }
+        .bill-header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px dashed #000;
+            padding-bottom: 10px;
+        }
+        .bill-header h2 { margin: 0; font-size: 26px; }
+        .bill-header p { margin: 4px 0; }
+        .bill-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        .bill-table th, .bill-table td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .bill-summary {
+            text-align: right;
+            margin-bottom: 20px;
+            border-bottom: 2px dashed #000;
+            padding-bottom: 10px;
+        }
+        .bill-summary p { margin: 5px 0; }
+        .bill-summary h3 { margin: 10px 0 5px 0; font-size: 20px; }
+        .bill-footer {
+            text-align: left;
+            font-size: 14px;
+        }
+        .bill-footer p { margin: 4px 0; }
+    }
+</style>
+
+<script>
+    function updateSummary(){
+
+    let subtotal = 0;
+
+    document.querySelectorAll(".cart-item").forEach(item=>{
+
+    let price = parseFloat(item.dataset.price);
+    let qty = parseInt(item.querySelector(".qty").innerText);
+
+    subtotal += price * qty;
+
+    });
+
+    let tax = subtotal * 0.05;
+    let total = subtotal + tax;
+
+    document.getElementById("subtotal").innerText = "₹" + subtotal.toFixed(2);
+    document.getElementById("tax").innerText = "₹" + tax.toFixed(2);
+    document.getElementById("total").innerText = "₹" + total.toFixed(2);
+
+    }
+
+
+    // PLUS BUTTON
+    document.querySelectorAll(".qty-plus").forEach(btn=>{
+
+    btn.addEventListener("click", function(){
+
+    let qtyElement = this.parentElement.querySelector(".qty");
+
+    let qty = parseInt(qtyElement.innerText);
+
+    qty++;
+
+    qtyElement.innerText = qty;
+
+    updateSummary();
+
+    });
+
+    });
+
+
+    // MINUS BUTTON
+    document.querySelectorAll(".qty-minus").forEach(btn=>{
+
+    btn.addEventListener("click", function(){
+
+    let qtyElement = this.parentElement.querySelector(".qty");
+
+    let qty = parseInt(qtyElement.innerText);
+
+    if(qty > 1){
+
+    qty--;
+
+    qtyElement.innerText = qty;
+
+    updateSummary();
+
+    }
+
+    });
+
+    });
+
+    // DELETE BUTTON
+    document.querySelectorAll('.delete-btn').forEach(btn=>{
+        btn.addEventListener('click', function(){
+            // remove the cart-item from DOM and update summary
+            const row = this.closest('.cart-item');
+            row.remove();
+            updateSummary();
+        });
+    });
+
+    // WhatsApp bill button - opens WhatsApp web/mobile with a prefilled message
+    document.getElementById('whatsappBtn').addEventListener('click', function(){
+        const pickupTime = document.getElementById('pickupTime').value;
+        const instructions = document.getElementById('instructions').value;
+        const contact = document.getElementById('contactNumber').value;
+
+        const subtotal = document.getElementById('subtotal').innerText;
+        const tax = document.getElementById('tax').innerText;
+        const total = document.getElementById('total').innerText;
+
+        let message = `Order Summary:\nSubtotal: ${subtotal}\nTax: ${tax}\nTotal: ${total}\nPickup: ${pickupTime}`;
+        if(instructions) message += `\nInstructions: ${instructions}`;
+        if(contact) message += `\nContact: ${contact}`;
+
+        const url = 'https://wa.me/?text=' + encodeURIComponent(message);
+        window.open(url, '_blank');
+    });
+
+    // Download Bill (Print) Logic
+    function printBill() {
+        const pickupTime = document.getElementById('pickupTime').value;
+        
+        let paymentMethodInput = document.querySelector('input[name="paymentMethod"]:checked');
+        const paymentMethod = paymentMethodInput ? paymentMethodInput.value : 'N/A';
+        
+        let printRows = '';
+        document.querySelectorAll(".cart-item").forEach(item => {
+            let name = item.querySelector("h4").innerText;
+            let stall = item.querySelector("p").innerText;
+            let price = parseFloat(item.dataset.price);
+            let qty = parseInt(item.querySelector(".qty").innerText);
+            let total = (price * qty).toFixed(2);
+            
+            printRows += `
+                <tr>
+                    <td>${name} <br><small>${stall}</small></td>
+                    <td>${qty}</td>
+                    <td>₹${price.toFixed(2)}</td>
+                    <td>₹${total}</td>
+                </tr>
+            `;
+        });
+        
+        let subtotal = document.getElementById('subtotal').innerText;
+        let tax = document.getElementById('tax').innerText;
+        let total = document.getElementById('total').innerText;
+        
+        document.getElementById('printTableBody').innerHTML = printRows;
+        document.getElementById('printSubtotal').innerText = subtotal;
+        document.getElementById('printTax').innerText = tax;
+        document.getElementById('printTotal').innerText = total;
+        
+        document.getElementById('printPickup').innerText = pickupTime;
+        document.getElementById('printPayment').innerText = paymentMethod;
+
+        window.print();
+    }
+
+    // Intercept form submission to ask user to download bill first
+    document.getElementById('placeOrderForm').addEventListener('submit', function(e) {
+        e.preventDefault(); // Pause the standard form submission
+
+        let confirmDownload = confirm("Your order is ready to be placed! Do you want to download/save your bill PDF before placing the order?");
+        
+        if (confirmDownload) {
+            // Generates and triggers the PDF save dialog
+            printBill();
+            
+            // Wait slightly so the print dialog doesn't get instantly killed by the browser redirect
+            setTimeout(() => {
+                this.submit();
+            }, 1500); 
+        } else {
+            // User declined PDF download, just submit immediately
+            this.submit();
+        }
+    });
+
+</script>
+

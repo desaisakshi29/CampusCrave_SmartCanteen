@@ -1,0 +1,349 @@
+﻿@model IEnumerable<CampusCrave_SmartCanteen.Models.Student>
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+
+var studentsList = Model?.ToList() ?? new List<CampusCrave_SmartCanteen.Models.Student>();
+
+    var totalStudents = studentsList.Count;
+    var activeStudents = studentsList.Count(s => s.AccountStatus);
+
+
+}
+
+<div class="page-header">
+
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+
+        <div>
+            <h2>Manage Students</h2>
+            <p style="color:#666;">View and manage all registered students</p>
+        </div>
+
+        <button class="add-btn" onclick="openAddModal()">+ Add Student</button>
+
+    </div>
+
+</div>
+
+<!-- DASHBOARD CARDS -->
+
+<div class="cards" style="margin-top:20px;">
+
+    <div class="card-box">
+        <div class="card-title">Total Students</div>
+        <div class="card-value">@totalStudents</div>
+    </div>
+
+    <div class="card-box">
+        <div class="card-title">Active Students</div>
+        <div class="card-value">@activeStudents</div>
+    </div>
+
+    <div class="card-box">
+        <div class="card-title">Total Orders</div>
+        <div class="card-value">114</div>
+    </div>
+
+    <div class="card-box">
+        <div class="card-title">Total Revenue</div>
+        <div class="card-value">₹15,800</div>
+    </div>
+
+</div>
+
+<!-- SEARCH BAR -->
+
+<div style="margin-top:25px;">
+
+    <input type="text"
+           id="studentSearch"
+           placeholder="Search by name, email, or student ID..."
+           style="width:100%; padding:12px; border-radius:10px; border:1px solid #ddd;">
+
+</div>
+
+<!-- TABLE -->
+
+<table id="studentsTable">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Department</th>
+            <th>Year</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var student in studentsList)
+        {
+
+            <tr>
+
+                <td>@student.StudentId</td>
+                <td>@student.FullName</td>
+                <td>@student.Email</td>
+                <td>@student.PhoneNumber</td>
+                <td>@student.Department</td>
+                <td>@student.Year</td>
+
+                <td>
+                    @if (student.AccountStatus)
+                    {
+                        <span class="status active-status">Active</span>
+                    }
+                    else
+                    {
+                        <span class="status inactive-status">Inactive</span>
+                    }
+                </td>
+
+                <td>
+
+                    <div class="action-buttons">
+
+                        <button class="view"
+                                onclick="viewStudent('@student.StudentId','@student.FullName','@student.Email','@student.PhoneNumber','@student.Department','@student.Year','@student.ProfileImage','@student.AccountStatus')">
+                            👁 View
+                        </button>
+
+                        <button class="edit"
+                                onclick="editStudent('@student.StudentId','@student.FullName','@student.Email','@student.PhoneNumber','@student.Department','@student.Year','@student.AccountStatus')">
+                            ✏ Edit
+                        </button>
+
+                        <button class="delete"
+                                onclick="deleteStudent(@student.StudentId)">
+                            🗑 Delete
+                        </button>
+
+                    </div>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+
+<!-- ADD STUDENT MODAL -->
+
+<div id="addStudentModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h3>Add Student</h3>
+            <span class="close-btn" onclick="closeModal()">✖</span>
+        </div>
+
+        <form method="post" action="/Admin/AddStudent">
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input name="FullName" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input name="Email">
+            </div>
+
+            <div class="form-group">
+                <label>Phone</label>
+                <input name="PhoneNumber">
+            </div>
+
+            <div class="form-group">
+                <label>Department</label>
+                <input name="Department">
+            </div>
+
+            <div class="form-group">
+                <label>Year</label>
+                <input name="Year">
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input name="PasswordHash">
+            </div>
+
+            <div class="form-group">
+                <label>Profile Image</label>
+                <input name="ProfileImage">
+            </div>
+
+            <div class="form-group">
+                <label>Status</label>
+                <select name="AccountStatus">
+                    <option value="true">Active</option>
+                    <option value="false">Inactive</option>
+                </select>
+            </div>
+
+            <button class="add-btn">Save Student</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- VIEW MODAL -->
+
+<div id="viewModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close-btn" onclick="closeModal()">✖</span>
+
+        <h3>Student Details</h3>
+
+        <p><b>ID:</b> <span id="vId"></span></p>
+        <p><b>Name:</b> <span id="vName"></span></p>
+        <p><b>Email:</b> <span id="vEmail"></span></p>
+        <p><b>Phone:</b> <span id="vPhone"></span></p>
+        <p><b>Department:</b> <span id="vDept"></span></p>
+        <p><b>Year:</b> <span id="vYear"></span></p>
+        <p><b>Status:</b> <span id="vStatus"></span></p>
+
+        <img id="vImage" width="80">
+
+    </div>
+
+</div>
+
+<!-- EDIT MODAL -->
+
+<div id="editModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close-btn" onclick="closeModal()">✖</span>
+
+        <h3>Edit Student</h3>
+
+        <form method="post" action="/Admin/EditStudent">
+
+            <input type="hidden" name="StudentId" id="eId">
+
+            <div class="form-group">
+                <label>Name</label>
+                <input id="eName" name="FullName">
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input id="eEmail" name="Email">
+            </div>
+
+            <div class="form-group">
+                <label>Phone</label>
+                <input id="ePhone" name="PhoneNumber">
+            </div>
+
+            <div class="form-group">
+                <label>Department</label>
+                <input id="eDept" name="Department">
+            </div>
+
+            <div class="form-group">
+                <label>Year</label>
+                <input id="eYear" name="Year">
+            </div>
+
+            <div class="form-group">
+                <label>Status</label>
+                <select id="eStatus" name="AccountStatus">
+                    <option value="true">Active</option>
+                    <option value="false">Inactive</option>
+                </select>
+            </div>
+
+            <button class="add-btn">Update Student</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+    document.getElementById("studentSearch").addEventListener("keyup", function () {
+
+    let filter = this.value.toLowerCase();
+    let rows = document.querySelectorAll("#studentsTable tbody tr");
+
+    rows.forEach(row => {
+
+    let text = row.innerText.toLowerCase();
+    row.style.display = text.includes(filter) ? "" : "none";
+
+    });
+
+    });
+
+
+    function openAddModal(){
+    document.getElementById("addStudentModal").style.display="flex";
+    }
+
+    function closeModal(){
+    document.querySelectorAll(".modal").forEach(m=>{
+    m.style.display="none";
+    });
+    }
+
+
+    function viewStudent(id,name,email,phone,dept,year,image,status){
+
+    document.getElementById("vId").innerText=id;
+    document.getElementById("vName").innerText=name;
+    document.getElementById("vEmail").innerText=email;
+    document.getElementById("vPhone").innerText=phone;
+    document.getElementById("vDept").innerText=dept;
+    document.getElementById("vYear").innerText=year;
+    document.getElementById("vStatus").innerText=status ? "Active":"Inactive";
+    document.getElementById("vImage").src=image;
+
+    document.getElementById("viewModal").style.display="flex";
+
+    }
+
+
+    function editStudent(id,name,email,phone,dept,year,status){
+
+    document.getElementById("eId").value=id;
+    document.getElementById("eName").value=name;
+    document.getElementById("eEmail").value=email;
+    document.getElementById("ePhone").value=phone;
+    document.getElementById("eDept").value=dept;
+    document.getElementById("eYear").value=year;
+    document.getElementById("eStatus").value=status;
+
+    document.getElementById("editModal").style.display="flex";
+
+    }
+
+
+    function deleteStudent(id){
+
+    if(confirm("Are you sure you want to delete this student?")){
+    window.location="/Admin/DeleteStudent/"+id;
+    }
+
+    }
+
+</script>

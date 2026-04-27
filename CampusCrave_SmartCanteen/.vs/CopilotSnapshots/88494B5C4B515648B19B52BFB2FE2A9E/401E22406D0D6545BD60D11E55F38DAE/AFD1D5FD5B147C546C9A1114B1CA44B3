@@ -1,0 +1,144 @@
+﻿@model List<CampusCrave_SmartCanteen.Models.Order>
+
+@{
+    Layout = "~/Views/Shared/_StallLayout.cshtml";
+}
+
+<div class="dashboard">
+
+    <h2 class="page-title">Stall Dashboard</h2>
+
+    <!-- CARDS -->
+
+    <div class="cards">
+
+        <div class="card">
+            <div>
+                <p>Today's Orders</p>
+                <h3>@ViewBag.TotalOrders</h3>
+            </div>
+            <div class="icon blue">📦</div>
+        </div>
+
+        <div class="card">
+            <div>
+                <p>New Orders</p>
+                <h3 class="orange">@ViewBag.PendingOrders</h3>
+            </div>
+            <div class="icon yellow">🔔</div>
+        </div>
+
+        <div class="card">
+            <div>
+                <p>Preparing</p>
+                <h3 class="gold">@ViewBag.PreparingOrders</h3>
+            </div>
+            <div class="icon sand">⏳</div>
+        </div>
+
+        <div class="card">
+            <div>
+                <p>Today's Revenue</p>
+                <h3 class="green">₹@ViewBag.TodayRevenue</h3>
+            </div>
+            <div class="icon green-bg">💰</div>
+        </div>
+
+    </div>
+
+
+    <!-- INCOMING ORDERS -->
+
+    <div class="orders-card">
+
+        <h3>Incoming Orders</h3>
+
+        <table class="orders-table">
+
+            <thead>
+                <tr>
+                    <th>ORDER ID</th>
+                    <th>STUDENT</th>
+                    <th>ITEMS</th>
+                    <th>QTY</th>
+                    <th>PRICE/REVENUE</th>
+                    <th>PICKUP TIME</th>
+                    <th>STATUS</th>
+                    <th>ACTIONS</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var order in Model)
+                {
+                    <tr>
+
+                        <td>@order.OrderNumber</td>
+
+                        <td>@order.Student?.FullName</td>
+
+                        <td>@order.Items</td>
+
+                        <td>
+                            @(ViewBag.OrderQtys != null && ViewBag.OrderQtys.ContainsKey(order.OrderId) 
+                                ? ViewBag.OrderQtys[order.OrderId] 
+                                : 1)
+                        </td>
+                        
+                        <td style="font-weight: bold; color: #16a34a;">₹@order.TotalAmount</td>
+
+                        <td>@order.OrderDate.ToString("hh:mm tt")</td>
+
+                        <td>
+
+                            @if (order.Status == "Preparing")
+                            {
+                                <span class="status preparing">Preparing</span>
+                            }
+                            else if (order.Status == "Ready")
+                            {
+                                <span class="status ready">Ready</span>
+                            }
+                            else
+                            {
+                                <span class="status new">New</span>
+                            }
+
+                        </td>
+
+                        <td>
+
+                            @if (order.Status == "New")
+                            {
+                                <form asp-action="UpdateOrderStatus" method="post">
+                                    <input type="hidden" name="orderId" value="@order.OrderId" />
+                                    <button type="submit" class="btn-start">Start Preparing</button>
+                                </form>
+                            }
+
+                            else if (order.Status == "Preparing")
+                            {
+                                <form asp-action="UpdateOrderStatus" method="post">
+                                    <input type="hidden" name="orderId" value="@order.OrderId" />
+                                    <button type="submit" class="btn-ready">Mark Ready</button>
+                                </form>
+                            }
+
+                            else
+                            {
+                                <span class="status ready">Completed</span>
+                            }
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

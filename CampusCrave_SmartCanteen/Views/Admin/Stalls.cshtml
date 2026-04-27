@@ -1,0 +1,333 @@
+﻿@model IEnumerable<CampusCrave_SmartCanteen.Models.Stall>
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+    var stallsList = Model?.ToList() ?? new List<CampusCrave_SmartCanteen.Models.Stall>();
+
+    var totalStalls = stallsList.Count;
+    var activeStalls = stallsList.Count(s => s.Status);
+}
+
+<div class="page-header">
+
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+
+        <div>
+            <h2>Manage Stalls</h2>
+            <p style="color:#666;">View and manage all food stalls</p>
+        </div>
+
+        <button class="add-btn" onclick="openAddStallModal()">+ Add New Stall</button>
+
+    </div>
+
+</div>
+
+<!-- DASHBOARD CARDS -->
+
+<div class="cards" style="margin-top:20px;">
+
+    <div class="card-box">
+        <div class="card-title">Total Stalls</div>
+        <div class="card-value">@totalStalls</div>
+    </div>
+
+    <div class="card-box">
+        <div class="card-title">Active Stalls</div>
+        <div class="card-value">@activeStalls</div>
+    </div>
+
+</div>
+
+<!-- SEARCH -->
+
+<div style="margin-top:25px;">
+
+    <input type="text"
+           id="stallSearch"
+           placeholder="Search stalls..."
+           style="width:100%; padding:12px; border-radius:10px; border:1px solid #ddd;">
+
+</div>
+
+<!-- TABLE -->
+
+<table id="stallsTable">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Owner</th>
+            <th>Contact</th>
+            <th>Cuisine</th>
+            <th>Orders</th>
+            <th>Revenue</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var stall in stallsList)
+        {
+
+            <tr>
+
+                <td>@stall.StallId</td>
+
+                <td>
+                    <img src="@stall.StallImage" class="stall-img" />
+                </td>
+
+                <td>@stall.StallName</td>
+
+                <td>@stall.OwnerId</td>
+
+                <td>@stall.Contact</td>
+
+                <td>@stall.Cuisine</td>
+
+                <td>@stall.TotalOrders</td>
+
+                <td>₹@stall.TotalRevenue</td>
+
+                <td>
+
+                    @if (stall.Status)
+                    {
+                        <span class="status active-status">Active</span>
+                    }
+                    else
+                    {
+
+                        <span class="status inactive-status">Inactive</span>
+                    }
+
+                </td>
+
+                <td>
+
+                    <div class="action-buttons">
+
+                        <button class="view"
+                                onclick="viewStall('@stall.StallId','@stall.StallName','@stall.Cuisine','@stall.Contact','@stall.StallImage','@stall.OwnerId','@stall.TotalOrders','@stall.TotalRevenue','@stall.Status')">
+                            👁 View
+                        </button>
+
+                        <button class="edit"
+                                onclick="editStall('@stall.StallId','@stall.StallName','@stall.Cuisine','@stall.Contact','@stall.OwnerId','@stall.Status')">
+                            ✏ Edit
+                        </button>
+
+                        <button class="delete"
+                                onclick="deleteStall(@stall.StallId)">
+                            🗑 Delete
+                        </button>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+        }
+
+    </tbody>
+
+</table>
+
+<!-- ADD STALL MODAL -->
+
+<div id="addStallModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h3>Add Stall</h3>
+            <span class="close-btn" onclick="closeModal()">✖</span>
+        </div>
+
+        <form method="post" action="/Admin/AddStall">
+
+            <div class="form-group">
+                <label>Stall Name</label>
+                <input name="StallName">
+            </div>
+
+            <div class="form-group">
+                <label>Cuisine</label>
+                <input name="Cuisine">
+            </div>
+
+            <div class="form-group">
+                <label>Contact</label>
+                <input name="Contact">
+            </div>
+
+            <div class="form-group">
+                <label>Owner Id</label>
+                <input name="OwnerId">
+            </div>
+
+            <div class="form-group">
+                <label>Image Path</label>
+                <input name="StallImage">
+            </div>
+
+            <div class="form-group">
+                <label>Status</label>
+                <select name="Status">
+                    <option value="true">Active</option>
+                    <option value="false">Inactive</option>
+                </select>
+            </div>
+
+            <button class="add-btn">Save Stall</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- VIEW MODAL -->
+
+<div id="viewStallModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close-btn" onclick="closeModal()">✖</span>
+
+        <h3>Stall Details</h3>
+
+        <p><b>ID:</b> <span id="sId"></span></p>
+        <p><b>Name:</b> <span id="sName"></span></p>
+        <p><b>Cuisine:</b> <span id="sCuisine"></span></p>
+        <p><b>Contact:</b> <span id="sContact"></span></p>
+        <p><b>Owner:</b> <span id="sOwner"></span></p>
+        <p><b>Orders:</b> <span id="sOrders"></span></p>
+        <p><b>Revenue:</b> ₹<span id="sRevenue"></span></p>
+
+        <img id="sImage" width="80">
+
+    </div>
+
+</div>
+
+<!-- EDIT MODAL -->
+
+<div id="editStallModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close-btn" onclick="closeModal()">✖</span>
+
+        <h3>Edit Stall</h3>
+
+        <form method="post" action="/Admin/EditStall">
+
+            <input type="hidden" name="StallId" id="eStallId">
+
+            <div class="form-group">
+                <label>Name</label>
+                <input id="eStallName" name="StallName">
+            </div>
+
+            <div class="form-group">
+                <label>Cuisine</label>
+                <input id="eCuisine" name="Cuisine">
+            </div>
+
+            <div class="form-group">
+                <label>Contact</label>
+                <input id="eContact" name="Contact">
+            </div>
+
+            <div class="form-group">
+                <label>Owner Id</label>
+                <input id="eOwnerId" name="OwnerId">
+            </div>
+
+            <div class="form-group">
+                <label>Status</label>
+                <select id="eStatus" name="Status">
+                    <option value="true">Active</option>
+                    <option value="false">Inactive</option>
+                </select>
+            </div>
+
+            <button class="add-btn">Update Stall</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+    document.getElementById("stallSearch").addEventListener("keyup", function(){
+
+    let filter = this.value.toLowerCase();
+
+    let rows = document.querySelectorAll("#stallsTable tbody tr");
+
+    rows.forEach(row=>{
+    let text = row.innerText.toLowerCase();
+    row.style.display = text.includes(filter) ? "" : "none";
+    });
+
+    });
+
+
+    function openAddStallModal(){
+    document.getElementById("addStallModal").style.display="flex";
+    }
+
+    function closeModal(){
+    document.querySelectorAll(".modal").forEach(m=>{
+    m.style.display="none";
+    });
+    }
+
+    function viewStall(id,name,cuisine,contact,image,owner,orders,revenue,status){
+
+    document.getElementById("sId").innerText=id;
+    document.getElementById("sName").innerText=name;
+    document.getElementById("sCuisine").innerText=cuisine;
+    document.getElementById("sContact").innerText=contact;
+    document.getElementById("sOwner").innerText=owner;
+    document.getElementById("sOrders").innerText=orders;
+    document.getElementById("sRevenue").innerText=revenue;
+    document.getElementById("sImage").src=image;
+
+    document.getElementById("viewStallModal").style.display="flex";
+
+    }
+
+    function editStall(id,name,cuisine,contact,owner,status){
+
+    document.getElementById("eStallId").value=id;
+    document.getElementById("eStallName").value=name;
+    document.getElementById("eCuisine").value=cuisine;
+    document.getElementById("eContact").value=contact;
+    document.getElementById("eOwnerId").value=owner;
+    document.getElementById("eStatus").value=status;
+
+    document.getElementById("editStallModal").style.display="flex";
+
+    }
+
+    function deleteStall(id){
+
+    if(confirm("Delete this stall?")){
+    window.location="/Admin/DeleteStall/"+id;
+    }
+
+    }
+
+</script>

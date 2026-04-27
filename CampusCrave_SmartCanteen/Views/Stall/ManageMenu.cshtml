@@ -1,0 +1,266 @@
+﻿@model List<CampusCrave_SmartCanteen.Models.MenuItem>
+
+@{
+    Layout = "~/Views/Shared/_StallLayout.cshtml";
+}
+
+<div class="menu-page">
+
+    <a asp-action="Dashboard" class="back-link">← Back to Dashboard</a>
+
+    <div class="menu-header">
+        <div>
+            <h2>Manage Menu Items</h2>
+            <p>Add, edit, or remove items from your menu</p>
+        </div>
+
+        <button class="add-btn" onclick="openAddItemModal()">+ Add New Item</button>
+    </div>
+
+    <!-- CARDS -->
+
+    <div class="menu-cards">
+
+        <div class="card">
+            <p>Total Items</p>
+            <h3>@ViewBag.TotalItems</h3>
+        </div>
+
+        <div class="card">
+            <p>Available</p>
+            <h3 class="green">@ViewBag.AvailableItems</h3>
+        </div>
+
+        <div class="card">
+            <p>Unavailable</p>
+            <h3 class="red">@ViewBag.UnavailableItems</h3>
+        </div>
+
+    </div>
+
+    <!-- SEARCH -->
+
+    <input type="text" id="searchBox" placeholder="Search items..." class="search-box">
+
+    <!-- TABLE -->
+
+    <table class="menu-table" id="menuTable">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>@item.ItemId</td>
+                    <td>@item.ItemName</td>
+                    <td>@item.Category</td>
+                    <td>₹@item.Price</td>
+
+                    <!-- STATUS -->
+                    <td>
+                        <span class="status-badge @(item.IsAvailable ? "active" : "inactive")"
+                              onclick="toggleStatus(@item.ItemId)">
+                            @(item.IsAvailable ? "Active" : "Inactive")
+                        </span>
+                    </td>
+
+                    <!-- ACTIONS -->
+                    <td class="action-buttons">
+
+                        <button class="btn view"
+                                onclick="viewItem('@item.ItemId','@item.ItemName','@item.Category','@item.Price','@item.IsAvailable')">
+                            👁 View
+                        </button>
+
+                        <button class="btn edit"
+                                onclick="editItem('@item.ItemId','@item.ItemName','@item.Category','@item.Price','@item.IsAvailable')">
+                            ✏ Edit
+                        </button>
+
+                        <button class="btn delete"
+                                onclick="deleteItem(@item.ItemId)">
+                            🗑 Delete
+                        </button>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<!-- ADD / EDIT MODAL -->
+
+<div id="itemModal" class="modal">
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <h3 id="modalTitle">Add Menu Item</h3>
+            <span class="close-btn" onclick="closeModal()">✖</span>
+        </div>
+
+        <input type="hidden" id="itemId">
+
+        <div class="form-group">
+            <label>Name</label>
+            <input type="text" id="itemName">
+        </div>
+
+        <div class="form-group">
+            <label>Category</label>
+            <input type="text" id="itemCategory">
+        </div>
+
+        <div class="form-group">
+            <label>Price</label>
+            <input type="number" id="itemPrice">
+        </div>
+
+        <div class="form-group">
+            <label>Status</label>
+            <select id="itemStatus">
+                <option value="true">Available</option>
+                <option value="false">Unavailable</option>
+            </select>
+        </div>
+
+        <button class="btn primary" onclick="saveItem()">Save Item</button>
+
+    </div>
+</div>
+
+<!-- VIEW MODAL -->
+
+<div id="viewModal" class="modal">
+    <div class="modal-box">
+
+        <span class="close-btn" onclick="closeModal()">✖</span>
+
+        <h3>Menu Item Details</h3>
+
+        <p><b>ID:</b> <span id="vId"></span></p>
+        <p><b>Name:</b> <span id="vName"></span></p>
+        <p><b>Category:</b> <span id="vCategory"></span></p>
+        <p><b>Price:</b> ₹<span id="vPrice"></span></p>
+        <p><b>Status:</b> <span id="vStatus"></span></p>
+
+    </div>
+</div>
+
+<script>
+
+    /* SEARCH */
+    document.getElementById("searchBox").addEventListener("keyup", function () {
+        let filter = this.value.toLowerCase();
+        let rows = document.querySelectorAll("#menuTable tbody tr");
+
+        rows.forEach(row => {
+            let text = row.innerText.toLowerCase();
+            row.style.display = text.includes(filter) ? "" : "none";
+        });
+    });
+
+
+    /* MODAL */
+
+    function openAddItemModal(){
+        document.getElementById("modalTitle").innerText="Add Menu Item";
+        document.getElementById("itemId").value="";
+        document.getElementById("itemName").value="";
+        document.getElementById("itemCategory").value="";
+        document.getElementById("itemPrice").value="";
+        document.getElementById("itemStatus").value="true";
+
+        document.getElementById("itemModal").style.display="flex";
+    }
+
+    function closeModal(){
+        document.querySelectorAll(".modal").forEach(m=>{
+            m.style.display="none";
+        });
+    }
+
+
+    /* VIEW */
+
+    function viewItem(id,name,category,price,status){
+        document.getElementById("vId").innerText=id;
+        document.getElementById("vName").innerText=name;
+        document.getElementById("vCategory").innerText=category;
+        document.getElementById("vPrice").innerText=price;
+        document.getElementById("vStatus").innerText=status;
+
+        document.getElementById("viewModal").style.display="flex";
+    }
+
+
+    /* EDIT */
+
+    function editItem(id,name,category,price,status){
+        document.getElementById("modalTitle").innerText="Edit Menu Item";
+
+        document.getElementById("itemId").value=id;
+        document.getElementById("itemName").value=name;
+        document.getElementById("itemCategory").value=category;
+        document.getElementById("itemPrice").value=price;
+        document.getElementById("itemStatus").value=status;
+
+        document.getElementById("itemModal").style.display="flex";
+    }
+
+
+    /* SAVE */
+
+    function saveItem(){
+
+    let item={
+    ItemId:document.getElementById("itemId").value,
+    ItemName:document.getElementById("itemName").value,
+    Category:document.getElementById("itemCategory").value,
+    Price:document.getElementById("itemPrice").value,
+    IsAvailable:document.getElementById("itemStatus").value
+    };
+
+    fetch("/Stall/SaveItem",{
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body:JSON.stringify(item)
+    })
+    .then(()=>location.reload());
+
+    }
+
+
+    /* DELETE */
+
+    function deleteItem(id){
+    if(confirm("Delete this item?")){
+    window.location="/Stall/DeleteItem/"+id;
+    }
+    }
+
+
+    /* TOGGLE STATUS */
+
+    function toggleStatus(id){
+    fetch("/Stall/ToggleStatus/"+id)
+    .then(()=>location.reload());
+    }
+
+</script>

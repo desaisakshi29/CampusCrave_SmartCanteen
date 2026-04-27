@@ -1,0 +1,35 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using CampusCrave_SmartCanteen.Data;
+using CampusCrave_SmartCanteen.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace CampusCrave_SmartCanteen.Controllers
+{
+    public class StallController : Controller
+    {
+        private readonly ApplicationDbContext _context;
+
+        public StallController(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
+        public IActionResult Dashboard()
+        {
+            var stall = _context.Stalls
+                .Include(s => s.StallOwner)
+                .FirstOrDefault();
+
+            ViewBag.StallName = stall.StallName;
+            ViewBag.OwnerName = stall.StallOwner.FullName;
+
+            var orders = _context.Orders
+                .OrderByDescending(o => o.OrderDate)
+                .ToList();
+
+            ViewBag.TotalOrders = orders.Count;
+
+            return View(orders);
+        }
+    }
+}

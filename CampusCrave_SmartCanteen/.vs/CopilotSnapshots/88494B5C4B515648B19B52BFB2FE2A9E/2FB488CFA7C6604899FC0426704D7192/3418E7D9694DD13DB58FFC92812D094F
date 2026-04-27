@@ -1,0 +1,259 @@
+﻿@model List<CampusCrave_SmartCanteen.Models.MenuItem>
+
+@{
+    Layout = "~/Views/Shared/_StallLayout.cshtml";
+}
+
+<div class="menu-page">
+
+    <a asp-action="Dashboard" class="back-link">← Back to Dashboard</a>
+
+    <div class="menu-header">
+
+        <div>
+            <h2>Manage Menu Items</h2>
+            <p>Add, edit, or remove items from your menu</p>
+        </div>
+
+        <button class="add-btn" id="openAddModal">
+            + Add New Item
+        </button>
+
+    </div>
+
+
+    <!-- STAT CARDS -->
+
+    <div class="menu-cards">
+
+        <div class="card">
+            <div>
+                <p>Total Items</p>
+                <h3>@ViewBag.TotalItems</h3>
+            </div>
+            <div class="icon blue">🍽️</div>
+        </div>
+
+        <div class="card">
+            <div>
+                <p>Available</p>
+                <h3 class="green">@ViewBag.AvailableItems</h3>
+            </div>
+            <div class="icon green-bg">✔</div>
+        </div>
+
+        <div class="card">
+            <div>
+                <p>Unavailable</p>
+                <h3 class="red">@ViewBag.UnavailableItems</h3>
+            </div>
+            <div class="icon red-bg">✖</div>
+        </div>
+
+    </div>
+
+
+    <!-- MENU TABLE -->
+
+    <div class="menu-table-card">
+
+        <div class="table-header">
+
+            <h3>Menu Items</h3>
+
+            <input type="text" placeholder="Search items..." class="search-box" id="searchBox">
+
+        </div>
+
+
+        <table class="menu-table">
+
+            <thead>
+
+                <tr>
+                    <th>ITEM ID</th>
+                    <th>NAME</th>
+                    <th>CATEGORY</th>
+                    <th>PRICE</th>
+                    <th>STATUS</th>
+                    <th>ACTIONS</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody id="menuTableBody">
+
+                @foreach (var item in Model)
+                {
+
+                    <tr>
+
+                        <td>#@item.ItemId</td>
+
+                        <td>@item.ItemName</td>
+
+                        <td>@item.Category</td>
+
+                        <td>₹@item.Price</td>
+                        <td>
+
+                            <button class="status-toggle"
+                                    data-id="@item.ItemId"
+                                    data-status="@item.IsAvailable">
+
+                                @if (item.IsAvailable)
+                                {
+                                    <span class="status available">Available</span>
+                                }
+                                else
+                                {
+                                    <span class="status unavailable">Unavailable</span>
+                                }
+
+                            </button>
+
+                        </td>
+
+                        <td>
+
+                            <button type="button" class="btn-edit" data-id="@item.ItemId">Edit</button>
+
+                            <button class="btn-delete deleteItem"
+                                    data-id="@item.ItemId">
+                                Delete
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<div id="itemModal" class="modal" style="display:none;">
+
+    <div class="modal-content">
+
+        <h3 id="modalTitle">Add Menu Item</h3>
+
+        <input type="hidden" id="itemId" />
+
+        <label>Name</label>
+        <input type="text" id="itemName" />
+
+        <label>Category</label>
+        <input type="text" id="itemCategory" />
+
+        <label>Price</label>
+        <input type="number" id="itemPrice" />
+
+        <label>
+            <input type="checkbox" id="itemAvailable" /> Available
+        </label>
+
+        <button id="saveItem" class="btn-save">
+            Save
+        </button>
+
+        <button type="button" onclick="closeModal()" class="btn-cancel">
+            Cancel
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+    // Toggle availability
+    $(document).on("click", ".status-toggle", function () {
+        var id = $(this).data("id");
+        $.post("/Stall/ToggleStatus", { id: id }, function () {
+            location.reload();
+        });
+    });
+
+    // Open Add modal
+    $(document).ready(function () {
+        $("#openAddModal").click(function () {
+            $("#modalTitle").text("Add Menu Item");
+            $("#itemId").val(0);
+            $("#itemName").val("");
+            $("#itemCategory").val("");
+            $("#itemPrice").val("");
+            $("#itemAvailable").prop('checked', true);
+            $("#itemModal").css("display", "flex");
+        });
+
+        // Edit button uses GetItem to populate modal
+        $(document).on('click', '.btn-edit', function () {
+            var id = $(this).data('id');
+            if (!id) return;
+
+            $.get('/Stall/GetItem', { id: id }, function (data) {
+                if (!data) return alert('Item not found');
+
+                $('#modalTitle').text('Edit Menu Item');
+                $('#itemId').val(data.itemId);
+                $('#itemName').val(data.itemName);
+                $('#itemCategory').val(data.category);
+                $('#itemPrice').val(data.price);
+                $('#itemAvailable').prop('checked', data.isAvailable === true || data.isAvailable === 'True');
+                $('#itemModal').css('display', 'flex');
+            });
+        });
+
+        // Save (Add or Edit)
+        $('#saveItem').click(function () {
+            var item = {
+                ItemId: parseInt($('#itemId').val()) || 0,
+                ItemName: $('#itemName').val(),
+                Category: $('#itemCategory').val(),
+                Price: parseFloat($('#itemPrice').val()) || 0,
+                IsAvailable: $('#itemAvailable').is(':checked')
+            };
+
+            $.ajax({
+                url: '/Stall/SaveItem',
+                type: 'POST',
+                data: item,
+                success: function () {
+                    location.reload();
+                }
+            });
+        });
+
+        // Delete
+        $(document).on('click', '.deleteItem', function () {
+            if (confirm('Delete this item?')) {
+                var id = $(this).data('id');
+                $.post('/Stall/DeleteItem', { id: id }, function () {
+                    location.reload();
+                });
+            }
+        });
+
+        // Simple search filter
+        $('#searchBox').on('input', function () {
+            var q = $(this).val().toLowerCase();
+            $('#menuTableBody tr').each(function () {
+                var name = $(this).find('td:nth-child(2)').text().toLowerCase();
+                var cat = $(this).find('td:nth-child(3)').text().toLowerCase();
+                $(this).toggle(name.indexOf(q) > -1 || cat.indexOf(q) > -1);
+            });
+        });
+    });
+
+    function closeModal() {
+        $('#itemModal').hide();
+    }
+</script>
+
+

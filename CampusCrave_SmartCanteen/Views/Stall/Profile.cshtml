@@ -1,0 +1,55 @@
+﻿@model CampusCrave_SmartCanteen.Models.Stall
+
+@{
+    Layout = "~/Views/Shared/_StallLayout.cshtml";
+}
+
+<div class="profile-container">
+
+    <h2>Stall Profile</h2>
+
+    <div class="profile-card">
+
+        <div class="profile-left">
+
+            <div class="profile-avatar">
+                @(Model.StallName.Substring(0, 1))
+            </div>
+
+            <h3>@Model.StallName</h3>
+            <p>@Model.StallOwner.FullName</p>
+
+        </div>
+
+
+        <div class="profile-right">
+
+            <div class="profile-field">
+                <label>Stall Name</label>
+                <input type="text" value="@Model.StallName" />
+            </div>
+
+            <div class="profile-field">
+                <label>Owner Name</label>
+                <input type="text" value="@Model.StallOwner.FullName" />
+            </div>
+
+            <div class="profile-field">
+                <label>Email</label>
+                <input type="text" value="@Model.StallOwner.Email" />
+            </div>
+
+            <div class="profile-field">
+                <label>Phone</label>
+                <input type="text" value="@Model.StallOwner.PhoneNumber" />
+            </div>
+
+            <button class="save-btn">
+                Update Profile
+            </button>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,309 @@
+﻿@model IEnumerable<CampusCrave_SmartCanteen.Models.StallOwner>
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+    var ownersList = Model?.ToList() ?? new List<CampusCrave_SmartCanteen.Models.StallOwner>();
+
+    var totalOwners = ownersList.Count;
+    var activeOwners = ownersList.Count(o => o.AccountStatus);
+}
+
+<div class="page-header">
+
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+
+        <div>
+            <h2>Manage Stall Owners</h2>
+            <p style="color:#666;">View and manage all stall owners</p>
+        </div>
+
+        <button class="add-btn" onclick="openAddOwnerModal()">+ Add New Stall Owner</button>
+
+    </div>
+
+</div>
+
+<!-- DASHBOARD CARDS -->
+
+<div class="cards" style="margin-top:20px;">
+
+    <div class="card-box">
+        <div class="card-title">Total Stall Owners</div>
+        <div class="card-value">@totalOwners</div>
+    </div>
+
+    <div class="card-box">
+        <div class="card-title">Active Stall Owners</div>
+        <div class="card-value">@activeOwners</div>
+    </div>
+
+</div>
+
+<!-- SEARCH BAR -->
+
+<div style="margin-top:25px;">
+
+    <input type="text"
+           id="ownerSearch"
+           placeholder="Search by name, email, or phone..."
+           style="width:100%; padding:12px; border-radius:10px; border:1px solid #ddd;">
+
+</div>
+
+<!-- TABLE -->
+
+<table id="ownersTable">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var owner in ownersList)
+        {
+
+            <tr>
+
+                <td>@owner.OwnerId</td>
+                <td>@owner.FullName</td>
+                <td>@owner.Email</td>
+                <td>@owner.PhoneNumber</td>
+
+                <td>
+                    @if (owner.AccountStatus)
+                    {
+                        <span class="status active-status">Active</span>
+                    }
+                    else
+                    {
+                        <span class="status inactive-status">Inactive</span>
+                    }
+                </td>
+
+                <td>
+
+                    <div class="action-buttons">
+
+                        <button class="view"
+                                onclick="viewOwner('@owner.OwnerId','@owner.FullName','@owner.Email','@owner.PhoneNumber','@owner.ProfileImage','@owner.AccountStatus')">
+                            👁 View
+                        </button>
+
+                        <button class="edit"
+                                onclick="editOwner('@owner.OwnerId','@owner.FullName','@owner.Email','@owner.PhoneNumber','@owner.AccountStatus')">
+                            ✏ Edit
+                        </button>
+
+                        <button class="delete"
+                                onclick="deleteOwner(@owner.OwnerId)">
+                            🗑 Delete
+                        </button>
+
+                    </div>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+
+<!-- ADD OWNER MODAL -->
+
+<div id="addOwnerModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h3>Add Stall Owner</h3>
+            <span class="close-btn" onclick="closeModal()">✖</span>
+        </div>
+
+        <form method="post" action="/Admin/AddOwner">
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input name="FullName" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input name="Email">
+            </div>
+
+            <div class="form-group">
+                <label>Phone</label>
+                <input name="PhoneNumber">
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input name="PasswordHash">
+            </div>
+
+            <div class="form-group">
+                <label>Profile Image</label>
+                <input name="ProfileImage">
+            </div>
+
+            <div class="form-group">
+                <label>Status</label>
+                <select name="AccountStatus">
+                    <option value="true">Active</option>
+                    <option value="false">Inactive</option>
+                </select>
+            </div>
+
+            <button class="add-btn">Save Owner</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- VIEW MODAL -->
+
+<div id="viewOwnerModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close-btn" onclick="closeModal()">✖</span>
+
+        <h3>Owner Details</h3>
+
+        <p><b>ID:</b> <span id="oId"></span></p>
+        <p><b>Name:</b> <span id="oName"></span></p>
+        <p><b>Email:</b> <span id="oEmail"></span></p>
+        <p><b>Phone:</b> <span id="oPhone"></span></p>
+        <p><b>Status:</b> <span id="oStatus"></span></p>
+
+        <img id="oImage" width="80">
+
+    </div>
+
+</div>
+
+<!-- EDIT MODAL -->
+
+<div id="editOwnerModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close-btn" onclick="closeModal()">✖</span>
+
+        <h3>Edit Stall Owner</h3>
+
+        <form method="post" action="/Admin/EditOwner">
+
+            <input type="hidden" name="OwnerId" id="eOwnerId">
+
+            <div class="form-group">
+                <label>Name</label>
+                <input id="eOwnerName" name="FullName">
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input id="eOwnerEmail" name="Email">
+            </div>
+
+            <div class="form-group">
+                <label>Phone</label>
+                <input id="eOwnerPhone" name="PhoneNumber">
+            </div>
+
+            <div class="form-group">
+                <label>Status</label>
+                <select id="eOwnerStatus" name="AccountStatus">
+                    <option value="true">Active</option>
+                    <option value="false">Inactive</option>
+                </select>
+            </div>
+
+            <button class="add-btn">Update Owner</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+    document.getElementById("ownerSearch").addEventListener("keyup", function () {
+
+    let filter = this.value.toLowerCase();
+
+    let rows = document.querySelectorAll("#ownersTable tbody tr");
+
+    rows.forEach(row => {
+
+    let text = row.innerText.toLowerCase();
+
+    row.style.display = text.includes(filter) ? "" : "none";
+
+    });
+
+    });
+
+
+    function openAddOwnerModal(){
+    document.getElementById("addOwnerModal").style.display="flex";
+    }
+
+
+    function closeModal(){
+    document.querySelectorAll(".modal").forEach(m=>{
+    m.style.display="none";
+    });
+    }
+
+
+    function viewOwner(id,name,email,phone,image,status){
+
+    document.getElementById("oId").innerText=id;
+    document.getElementById("oName").innerText=name;
+    document.getElementById("oEmail").innerText=email;
+    document.getElementById("oPhone").innerText=phone;
+    document.getElementById("oStatus").innerText=status ? "Active":"Inactive";
+    document.getElementById("oImage").src=image;
+
+    document.getElementById("viewOwnerModal").style.display="flex";
+
+    }
+
+
+    function editOwner(id,name,email,phone,status){
+
+    document.getElementById("eOwnerId").value=id;
+    document.getElementById("eOwnerName").value=name;
+    document.getElementById("eOwnerEmail").value=email;
+    document.getElementById("eOwnerPhone").value=phone;
+    document.getElementById("eOwnerStatus").value=status;
+
+    document.getElementById("editOwnerModal").style.display="flex";
+
+    }
+
+
+    function deleteOwner(id){
+
+    if(confirm("Are you sure you want to delete this owner?")){
+    window.location="/Admin/DeleteOwner/"+id;
+    }
+
+    }
+
+</script>

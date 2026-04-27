@@ -1,0 +1,326 @@
+﻿@model IEnumerable<CampusCrave_SmartCanteen.Models.MenuItem>
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+
+var itemsList = Model?.ToList() ?? new List<CampusCrave_SmartCanteen.Models.MenuItem>();
+
+    var totalItems = itemsList.Count;
+    var availableItems = itemsList.Count(i => i.IsAvailable);
+
+
+}
+
+<div class="page-header">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+            <h2>Manage Menu Items</h2>
+            <p style="color:#666;">View and manage all food items</p>
+        </div>
+
+        
+        <button class="add-btn" onclick="openAddItemModal()">+ Add Menu Item</button>
+    </div>
+    
+
+</div>
+
+<!-- DASHBOARD CARDS -->
+
+<div class="cards" style="margin-top:20px;">
+    <div class="card-box">
+        <div class="card-title">Total Items</div>
+        <div class="card-value">@totalItems</div>
+    </div>
+
+    
+    <div class="card-box">
+        <div class="card-title">Available Items</div>
+        <div class="card-value">@availableItems</div>
+    </div>
+    
+
+</div>
+
+<!-- SEARCH -->
+
+<div style="margin-top:25px;">
+    <input type="text"
+           id="itemSearch"
+           placeholder="Search menu items..."
+           style="width:100%; padding:12px; border-radius:10px; border:1px solid #ddd;">
+</div>
+
+<!-- TABLE -->
+
+<table id="menuTable">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Image</th>
+            <th>Item Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stall</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in itemsList)
+        {
+
+            <tr>
+
+                <td>@item.ItemId</td>
+
+                <td>
+                    <img src="@item.Image" class="stall-img" width="50" />
+                </td>
+
+                <td>@item.ItemName</td>
+
+                <td>@item.Category</td>
+
+                <td>₹@item.Price</td>
+
+                <td>@item.Stall?.StallName</td>
+
+                <td>
+                    @if (item.IsAvailable)
+                    {
+                        <span class="status active-status">Available</span>
+                    }
+                    else
+                    {
+                        <span class="status inactive-status">Unavailable</span>
+                    }
+                </td>
+
+                <td>
+
+                    <div class="action-buttons">
+
+                        <button class="view"
+                                onclick="viewItem('@item.ItemId','@item.ItemName','@item.Category','@item.Price','@item.Image','@item.Stall?.StallName','@item.IsAvailable')">
+                            👁 View
+                        </button>
+
+                        <button class="edit"
+                                onclick="editItem('@item.ItemId','@item.ItemName','@item.Category','@item.Price','@item.StallId','@item.Image','@item.IsAvailable')">
+                            ✏ Edit
+                        </button>
+
+                        <button class="delete"
+                                onclick="deleteItem(@item.ItemId)">
+                            🗑 Delete
+                        </button>
+
+                    </div>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+</table>
+
+<!-- ADD ITEM MODAL -->
+
+<div id="addItemModal" class="modal">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h3>Add Menu Item</h3>
+            <span class="close-btn" onclick="closeModal()">✖</span>
+        </div>
+
+        <form method="post" action="/Admin/AddMenuItem">
+
+            <div class="form-group">
+                <label>Item Name</label>
+                <input name="ItemName">
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <input name="Category">
+            </div>
+
+            <div class="form-group">
+                <label>Price</label>
+                <input name="Price">
+            </div>
+
+            <div class="form-group">
+                <label>Stall Id</label>
+                <input name="StallId">
+            </div>
+
+            <div class="form-group">
+                <label>Image Path</label>
+                <input name="Image">
+            </div>
+
+            <div class="form-group">
+                <label>Status</label>
+                <select name="IsAvailable">
+                    <option value="true">Available</option>
+                    <option value="false">Unavailable</option>
+                </select>
+            </div>
+
+            <button class="add-btn">Save Item</button>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- VIEW ITEM MODAL -->
+
+<div id="viewItemModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close-btn" onclick="closeModal()">✖</span>
+
+        <h3>Menu Item Details</h3>
+
+        <p><b>ID:</b> <span id="vId"></span></p>
+        <p><b>Name:</b> <span id="vName"></span></p>
+        <p><b>Category:</b> <span id="vCategory"></span></p>
+        <p><b>Price:</b> ₹<span id="vPrice"></span></p>
+        <p><b>Stall:</b> <span id="vStall"></span></p>
+
+        <img id="vImage" width="80">
+
+    </div>
+
+</div>
+
+<!-- EDIT ITEM MODAL -->
+
+<div id="editItemModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close-btn" onclick="closeModal()">✖</span>
+
+        <h3>Edit Menu Item</h3>
+
+        <form method="post" action="/Admin/EditMenuItem">
+
+            <input type="hidden" name="ItemId" id="eItemId">
+
+            <div class="form-group">
+                <label>Name</label>
+                <input id="eName" name="ItemName">
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <input id="eCategory" name="Category">
+            </div>
+
+            <div class="form-group">
+                <label>Price</label>
+                <input id="ePrice" name="Price">
+            </div>
+
+            <div class="form-group">
+                <label>Stall Id</label>
+                <input id="eStallId" name="StallId">
+            </div>
+
+            <div class="form-group">
+                <label>Image</label>
+                <input id="eImage" name="Image">
+            </div>
+
+            <div class="form-group">
+                <label>Status</label>
+                <select id="eStatus" name="IsAvailable">
+                    <option value="true">Available</option>
+                    <option value="false">Unavailable</option>
+                </select>
+            </div>
+
+            <button class="add-btn">Update Item</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+    document.getElementById("itemSearch").addEventListener("keyup", function(){
+
+    let filter = this.value.toLowerCase();
+
+    let rows = document.querySelectorAll("#menuTable tbody tr");
+
+    rows.forEach(row=>{
+    let text = row.innerText.toLowerCase();
+    row.style.display = text.includes(filter) ? "" : "none";
+    });
+
+    });
+
+
+    function openAddItemModal(){
+    document.getElementById("addItemModal").style.display="flex";
+    }
+
+    function closeModal(){
+    document.querySelectorAll(".modal").forEach(m=>{
+    m.style.display="none";
+    });
+    }
+
+
+    function viewItem(id,name,category,price,image,stall,status){
+
+    document.getElementById("vId").innerText=id;
+    document.getElementById("vName").innerText=name;
+    document.getElementById("vCategory").innerText=category;
+    document.getElementById("vPrice").innerText=price;
+    document.getElementById("vStall").innerText=stall;
+    document.getElementById("vImage").src=image;
+
+    document.getElementById("viewItemModal").style.display="flex";
+
+    }
+
+
+    function editItem(id,name,category,price,stall,image,status){
+
+    document.getElementById("eItemId").value=id;
+    document.getElementById("eName").value=name;
+    document.getElementById("eCategory").value=category;
+    document.getElementById("ePrice").value=price;
+    document.getElementById("eStallId").value=stall;
+    document.getElementById("eImage").value=image;
+    document.getElementById("eStatus").value=status;
+
+    document.getElementById("editItemModal").style.display="flex";
+
+    }
+
+
+    function deleteItem(id){
+
+    if(confirm("Delete this item?")){
+    window.location="/Admin/DeleteMenuItem/"+id;
+    }
+
+    }
+
+</script>

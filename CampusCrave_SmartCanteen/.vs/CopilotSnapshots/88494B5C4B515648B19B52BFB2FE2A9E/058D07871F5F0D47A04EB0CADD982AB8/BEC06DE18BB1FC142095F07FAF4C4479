@@ -1,0 +1,111 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using CampusCrave_SmartCanteen.Data;
+using CampusCrave_SmartCanteen.Models;
+using System.Security.Cryptography;
+using System.Text;
+using System.Linq;
+
+namespace CampusCrave_SmartCanteen.Controllers
+{
+    public class AccountController : Controller
+    {
+        private readonly ApplicationDbContext _context;
+
+        public AccountController(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
+        // ---------------- REGISTER PAGE ----------------
+
+        public IActionResult Register()
+        {
+            return View();
+        }
+
+        // ---------------- REGISTER STUDENT ----------------
+
+        [HttpPost]
+        public IActionResult Register(string FirstName, string LastName, string Email,
+                                      string Phone, string Department, int Year,
+                                      string Password)
+        {
+            string fullName = FirstName + " " + LastName;
+
+            var student = new Student
+            {
+                FullName = fullName,
+                Email = Email,
+                PhoneNumber = Phone,
+                Department = Department,
+                Year = Year,
+                PasswordHash = HashPassword(Password),
+                ProfileImage = "default.png",
+                AccountStatus = true,
+                CreatedAt = DateTime.Now
+            };
+
+            _context.Students.Add(student);
+            _context.SaveChanges();
+
+            // ✅ After registration go to LOGIN page
+            return RedirectToAction("Login");
+        }
+
+        // ---------------- LOGIN PAGE ----------------
+
+        public IActionResult Login()
+        {
+            return View();
+        }
+
+        // ---------------- LOGIN STUDENT ----------------
+
+        [HttpPost]
+        public IActionResult Login(string CollegeId, string Password)
+        {
+            var student = _context.Students
+                .FirstOrDefault(s => s.Email == CollegeId);
+
+            if (student == null)
+            {
+                ViewBag.Error = "Invalid College ID";
+                return View();
+            }
+
+            if (student.PasswordHash != HashPassword(Password))
+            {
+                ViewBag.Error = "Invalid Password";
+                return View();
+            }
+
+            // ✅ Save session
+            HttpContext.Session.SetInt32("StudentId", student.StudentId);
+            HttpContext.Session.SetString("StudentName", student.FullName);
+
+            // ✅ Redirect to Student Dashboard
+            return RedirectToAction("Dashboard", "Student");
+        }
+
+        // ---------------- PASSWORD HASH ----------------
+
+        private string HashPassword(string password)
+        {
+            using (SHA256 sha = SHA256.Create())
+            {
+                var bytes = Encoding.UTF8.GetBytes(password);
+                var hash = sha.ComputeHash(bytes);
+
+                return Convert.ToBase64String(hash);
+            }
+        }
+
+        // ---------------- LOGOUT ----------------
+
+        public IActionResult Logout()
+        {
+            HttpContext.Session.Clear();
+            return RedirectToAction("Login");
+        }
+    }
+}

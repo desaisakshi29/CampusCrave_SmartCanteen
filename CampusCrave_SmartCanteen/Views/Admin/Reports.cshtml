@@ -1,0 +1,66 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Reports</h2>
+
+<div class="cards">
+
+    <div class="card-box">
+        <div class="card-title">Daily Orders</div>
+        <div class="card-value">@Model.DailyOrders</div>
+    </div>
+
+    <div class="card-box">
+        <div class="card-title">Daily Revenue</div>
+        <div class="card-value">₹@Model.DailyRevenue</div>
+    </div>
+
+    <div class="card-box">
+        <div class="card-title">Monthly Orders</div>
+        <div class="card-value">@Model.MonthlyOrders</div>
+    </div>
+
+    <div class="card-box">
+        <div class="card-title">Monthly Revenue</div>
+        <div class="card-value">₹@Model.MonthlyRevenue</div>
+    </div>
+
+</div>
+
+<br />
+
+<h3>Recent Orders</h3>
+
+<table>
+
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Student</th>
+            <th>Stall</th>
+            <th>Items</th>
+            <th>Amount</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var order in Model.OrderList)
+        {
+            <tr>
+
+                <td>@order.OrderId</td>
+                <td>@order.Student.FullName</td>
+                <td>@order.Stall.StallName</td>
+                <td>@order.Items</td>
+                <td>₹@order.TotalAmount</td>
+                <td>@order.OrderDate.ToString("dd-MM-yyyy")</td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

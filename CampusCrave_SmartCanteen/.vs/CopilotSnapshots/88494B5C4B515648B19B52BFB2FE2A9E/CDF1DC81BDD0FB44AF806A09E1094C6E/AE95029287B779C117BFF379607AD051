@@ -1,0 +1,214 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using CampusCrave_SmartCanteen.Data;
+using CampusCrave_SmartCanteen.Models;
+using Microsoft.EntityFrameworkCore;
+using System.Linq;
+using System.Text.Json;
+
+namespace CampusCrave_SmartCanteen.Controllers
+{
+    public class StudentController : Controller
+    {
+        private readonly ApplicationDbContext _context;
+
+        public StudentController(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
+        // ---------------- DASHBOARD ----------------
+
+        public IActionResult Dashboard(int studentId = 1)
+        {
+            List<Order> orders;
+            try
+            {
+                // Use raw SQL with COALESCE to guard against NULL values in the DB
+                var sql = @"SELECT OrderId,
+                                   COALESCE(OrderNumber, '') AS OrderNumber,
+                                   COALESCE(StudentId, 0) AS StudentId,
+                                   COALESCE(StallId, 0) AS StallId,
+                                   COALESCE(Items, '') AS Items,
+                                   COALESCE(TotalAmount, 0) AS TotalAmount,
+                                   COALESCE(OrderDate, GETDATE()) AS OrderDate,
+                                   COALESCE(Status, 'Pending') AS Status
+                            FROM [Orders]
+                            WHERE StudentId = {0}
+                            ORDER BY OrderDate DESC";
+
+                orders = _context.Orders
+                    .FromSqlRaw(sql, studentId)
+                    .Include(o => o.Stall)
+                    .AsNoTracking()
+                    .ToList();
+            }
+            catch
+            {
+                // If something goes wrong, return an empty list so the dashboard still loads
+                orders = new List<Order>();
+            }
+
+            var model = new
+            {
+                TotalOrders = orders.Count,
+                PendingOrders = orders.Count(o => o.Status == "Pending" || o.Status == "Preparing"),
+                ReadyOrders = orders.Count(o => o.Status == "Ready"),
+                RecentOrders = orders.Take(5).ToList()
+            };
+
+            return View(model);
+        }
+
+
+        // ---------------- VIEW STALLS ----------------
+
+        public IActionResult Stalls()
+        {
+            var stalls = _context.Stalls
+                .Include(s => s.StallOwner)
+                .Where(s => s.Status == true)
+                .ToList();
+
+            return View(stalls);
+        }
+
+
+        // ---------------- BROWSE MENU ----------------
+
+        public IActionResult Menu(int? stallId)
+        {
+            var items = _context.MenuItems
+                .Include(m => m.Stall)
+                .Where(m => m.IsAvailable == true);
+
+            if (stallId.HasValue)
+            {
+                items = items.Where(m => m.StallId == stallId.Value);
+            }
+
+            var menuItems = items.ToList();
+
+            ViewBag.StallId = stallId;
+
+            return View(menuItems);
+        }
+
+
+        // ---------------- VIEW CART ----------------
+
+        public IActionResult MyOrders()
+        {
+            var cart = HttpContext.Session.GetString("Cart");
+
+            List<CartItem> items = string.IsNullOrEmpty(cart)
+                ? new List<CartItem>()
+                : JsonSerializer.Deserialize<List<CartItem>>(cart);
+
+            return View(items);
+        }
+
+
+        // ---------------- ADD TO CART ----------------
+
+        [HttpPost]
+        public IActionResult AddToCart([FromBody] CartItem item)
+        {
+            var menuItem = _context.MenuItems
+                .Include(m => m.Stall)
+                .FirstOrDefault(m => m.ItemId == item.ItemId);
+
+            if (menuItem == null)
+                return Json(new { success = false });
+
+            var cartItem = new CartItem
+            {
+                ItemId = menuItem.ItemId,
+                ItemName = menuItem.ItemName,
+                StallId = menuItem.StallId,
+                StallName = menuItem.Stall.StallName,
+                Price = menuItem.Price,
+                Quantity = item.Quantity,
+                Image = menuItem.Image
+            };
+
+            var cart = HttpContext.Session.GetString("Cart");
+
+            List<CartItem> items = string.IsNullOrEmpty(cart)
+                ? new List<CartItem>()
+                : JsonSerializer.Deserialize<List<CartItem>>(cart);
+
+            var existing = items.FirstOrDefault(x => x.ItemId == cartItem.ItemId);
+
+            if (existing != null)
+                existing.Quantity += cartItem.Quantity;
+            else
+                items.Add(cartItem);
+
+            HttpContext.Session.SetString("Cart",
+                JsonSerializer.Serialize(items));
+
+            return Json(new { success = true });
+        }
+
+
+        // ---------------- PLACE ORDER ----------------
+
+        [HttpPost]
+        public IActionResult PlaceOrder(string paymentMethod)
+        {
+            var cart = HttpContext.Session.GetString("Cart");
+
+            if (string.IsNullOrEmpty(cart))
+                return RedirectToAction("MyOrders");
+
+            var items = JsonSerializer.Deserialize<List<CartItem>>(cart);
+
+            if (items == null || items.Count == 0)
+                return RedirectToAction("MyOrders");
+
+            int studentId = 1;
+
+            int stallId = items.First().StallId;
+
+            var stallExists = _context.Stalls.Any(s => s.StallId == stallId);
+
+            if (!stallExists)
+            {
+                return Content("Error: Stall does not exist.");
+            }
+
+            var order = new Order
+            {
+                StudentId = studentId,
+                StallId = stallId,
+                Items = items.Sum(i => i.Quantity).ToString(),
+                TotalAmount = items.Sum(i => i.Price * i.Quantity),
+                OrderDate = DateTime.Now,
+                Status = "Pending"
+            };
+
+            _context.Orders.Add(order);
+            _context.SaveChanges();
+
+            foreach (var item in items)
+            {
+                var orderItem = new OrderItem
+                {
+                    OrderId = order.OrderId,
+                    ItemId = item.ItemId,
+                    Quantity = item.Quantity,
+                    Price = item.Price
+                };
+
+                _context.OrderItems.Add(orderItem);
+            }
+
+            _context.SaveChanges();
+
+            // clear cart
+            HttpContext.Session.Remove("Cart");
+
+            return RedirectToAction("Dashboard");
+        }
+    }
+}

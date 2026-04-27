@@ -1,0 +1,75 @@
+﻿@{
+    Layout = "~/Views/Shared/_StallLayout.cshtml";
+    var data = ViewBag.HourlyData as List<CampusCrave_SmartCanteen.Models.HourlySalesVM>;
+}
+
+<div class="dashboard">
+
+    <h2>Sales Summary</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <p>Today's Orders</p>
+            <h3>@ViewBag.TotalOrders</h3>
+        </div>
+
+        <div class="card">
+            <p>Today's Revenue</p>
+            <h3>₹@ViewBag.TodayRevenue</h3>
+        </div>
+
+        <div class="card">
+            <p>Items Sold</p>
+            <h3>@ViewBag.ItemsSold</h3>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<h2>Hourly Sales Today</h2>
+
+<canvas id="salesChart" height="100"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    var labels = [];
+    var values = [];
+
+    @foreach (var item in data)
+    {
+            <text>
+                labels.push("@item.Hour");
+                values.push(@item.Revenue);
+            </text>
+    }
+
+    var ctx = document.getElementById('salesChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Revenue ₹',
+                data: values
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>

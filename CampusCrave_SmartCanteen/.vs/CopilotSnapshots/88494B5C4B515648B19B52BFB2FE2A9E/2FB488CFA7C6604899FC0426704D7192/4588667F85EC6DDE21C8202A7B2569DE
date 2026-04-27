@@ -1,0 +1,212 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using CampusCrave_SmartCanteen.Data;
+using CampusCrave_SmartCanteen.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace CampusCrave_SmartCanteen.Controllers
+{
+    public class StallController : Controller
+    {
+        private readonly ApplicationDbContext _context;
+
+        public StallController(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
+        // ==============================
+        // DASHBOARD
+        // ==============================
+
+        public IActionResult Dashboard()
+        {
+            var stall = _context.Stalls
+                .Include(s => s.StallOwner)
+                .FirstOrDefault();
+
+            if (stall != null)
+            {
+                ViewBag.StallName = stall.StallName;
+                ViewBag.OwnerName = stall.StallOwner?.FullName;
+            }
+
+            var orders = _context.Orders
+                .Include(o => o.Student)
+                .OrderByDescending(o => o.OrderDate)
+                .ToList();
+
+            // Dashboard Cards
+
+            ViewBag.TotalOrders = orders.Count;
+
+            ViewBag.PendingOrders = orders.Count(o => o.Status == "New");
+
+            ViewBag.PreparingOrders = orders.Count(o => o.Status == "Preparing");
+
+            ViewBag.TodayRevenue = orders
+                .Where(o => o.OrderDate.Date == DateTime.Today)
+                .Sum(o => (decimal?)o.TotalAmount) ?? 0;
+
+            return View(orders);
+        }
+
+
+        // ==============================
+        // UPDATE ORDER STATUS
+        // ==============================
+
+        [HttpPost]
+        public IActionResult UpdateOrderStatus(int orderId)
+        {
+            var order = _context.Orders.FirstOrDefault(o => o.OrderId == orderId);
+
+            if (order == null)
+                return RedirectToAction("Dashboard");
+
+            if (order.Status == "New")
+            {
+                order.Status = "Preparing";
+            }
+            else if (order.Status == "Preparing")
+            {
+                order.Status = "Ready";
+            }
+
+            _context.SaveChanges();
+
+            return RedirectToAction("Dashboard");
+        }
+
+
+        // ==============================
+        // PROFILE
+        // ==============================
+
+        public IActionResult Profile()
+        {
+            var stallId = HttpContext.Session.GetInt32("StallId");
+
+            Stall stall;
+
+            if (stallId != null)
+            {
+                stall = _context.Stalls
+                    .Include(s => s.StallOwner)
+                    .FirstOrDefault(s => s.StallId == stallId.Value);
+            }
+            else
+            {
+                stall = _context.Stalls
+                    .Include(s => s.StallOwner)
+                    .FirstOrDefault();
+            }
+
+            if (stall == null)
+                return NotFound("No stall found.");
+
+            ViewBag.StallName = stall.StallName;
+            ViewBag.OwnerName = stall.StallOwner?.FullName;
+
+            return View(stall);
+        }
+
+        public IActionResult ManageMenu()
+        {
+            var stall = _context.Stalls
+                .Include(s => s.StallOwner)
+                .FirstOrDefault();
+
+            if (stall != null)
+            {
+                ViewBag.StallName = stall.StallName;
+                ViewBag.OwnerName = stall.StallOwner?.FullName;
+            }
+
+            var items = _context.MenuItems
+                .Include(m => m.Stall)
+                .OrderBy(m => m.ItemId)
+                .ToList();
+
+            ViewBag.TotalItems = items.Count;
+            ViewBag.AvailableItems = items.Count(i => i.IsAvailable == true);
+            ViewBag.UnavailableItems = items.Count(i => i.IsAvailable == false);
+
+            return View(items);
+        }
+
+        [HttpGet]
+        public IActionResult GetItem(int id)
+        {
+            var item = _context.MenuItems.FirstOrDefault(x => x.ItemId == id);
+            if (item == null)
+                return Json(null);
+
+            return Json(new {
+                item.ItemId,
+                item.ItemName,
+                item.Category,
+                item.Price,
+                item.IsAvailable,
+                item.StallId,
+                item.Image
+            });
+        }
+
+        [HttpPost]
+        public IActionResult SaveItem(MenuItem item)
+        {
+            if (item.ItemId == 0)
+            {
+                // assign StallId for new items
+                var stallId = HttpContext.Session.GetInt32("StallId");
+                if (stallId == null)
+                {
+                    var stall = _context.Stalls.FirstOrDefault();
+                    item.StallId = stall?.StallId ?? 0;
+                }
+                else
+                {
+                    item.StallId = stallId.Value;
+                }
+
+                if (item.IsAvailable == null)
+                {
+                    item.IsAvailable = true;
+                }
+
+                _context.MenuItems.Add(item);
+            }
+            else
+            {
+                var existing = _context.MenuItems.FirstOrDefault(x => x.ItemId == item.ItemId);
+
+                if (existing != null)
+                {
+                    existing.ItemName = item.ItemName;
+                    existing.Category = item.Category;
+                    existing.Price = item.Price;
+                    // keep IsAvailable if provided (bind it)
+                    existing.IsAvailable = item.IsAvailable;
+                }
+            }
+
+            _context.SaveChanges();
+
+            return Json(true);
+        }
+
+        [HttpPost]
+        public IActionResult DeleteItem(int id)
+        {
+            var item = _context.MenuItems.Find(id);
+
+            if (item != null)
+            {
+                _context.MenuItems.Remove(item);
+                _context.SaveChanges();
+            }
+
+            return Json(true);
+        }
+    }
+}
